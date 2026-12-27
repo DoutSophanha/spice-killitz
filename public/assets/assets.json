@@ -1,0 +1,1179 @@
+[
+  {
+    "part": 1,
+    "file": "01-svg.svg",
+    "kind": "svg",
+    "url": null,
+    "width": 135,
+    "height": 116,
+    "downloaded": true
+  },
+  {
+    "part": 1,
+    "file": "02-svg.svg",
+    "kind": "svg",
+    "url": null,
+    "width": 12,
+    "height": 12,
+    "downloaded": true
+  },
+  {
+    "part": 2,
+    "file": "01-back-slider-home.svg",
+    "kind": "image",
+    "url": "https://www.agrumeafarm.it/images/home/back-slider-home.svg",
+    "width": 1161,
+    "height": 496,
+    "downloaded": true
+  },
+  {
+    "part": 2,
+    "file": "02-circle-text-en.svg",
+    "kind": "image",
+    "url": "https://www.agrumeafarm.it/images/home/circle-text-en.svg",
+    "width": 968,
+    "height": 968,
+    "downloaded": true
+  },
+  {
+    "part": 2,
+    "file": "03-webgl-scene.png",
+    "kind": "canvas",
+    "url": null,
+    "width": 411,
+    "height": 370,
+    "downloaded": true
+  },
+  {
+    "part": 2,
+    "file": "04-webgl-scene.png",
+    "kind": "canvas",
+    "url": null,
+    "width": 355,
+    "height": 450,
+    "downloaded": true
+  },
+  {
+    "part": 2,
+    "file": "05-webgl-scene.png",
+    "kind": "canvas",
+    "url": null,
+    "width": 233,
+    "height": 400,
+    "downloaded": true
+  },
+  {
+    "part": 3,
+    "file": "01-webgl-scene.png",
+    "kind": "canvas",
+    "url": null,
+    "width": 411,
+    "height": 485,
+    "downloaded": true
+  },
+  {
+    "part": 3,
+    "file": "02-webgl-scene.png",
+    "kind": "canvas",
+    "url": null,
+    "width": 355,
+    "height": 523,
+    "downloaded": true
+  },
+  {
+    "part": 3,
+    "file": "03-webgl-scene.png",
+    "kind": "canvas",
+    "url": null,
+    "width": 287,
+    "height": 400,
+    "downloaded": true
+  },
+  {
+    "part": 4,
+    "file": "01-smeraldo-pistachio-pesto.webp",
+    "kind": "image",
+    "url": "https://images.prismic.io/agrumea-site/ahvhgweQX7-eWdJF_Pesto-salato_result.webp?auto=format%2Ccompress&w=640",
+    "width": 197,
+    "height": 273,
+    "alt": "Smeraldo - Pistachio pesto",
+    "downloaded": true
+  },
+  {
+    "part": 4,
+    "file": "02-sliced-orange-marmalade.webp",
+    "kind": "image",
+    "url": "https://images.prismic.io/agrumea-site/ahvgwQeQX7-eWdIy_arancia_result.webp?auto=format%2Ccompress&w=640",
+    "width": 411,
+    "height": 485,
+    "alt": "Sliced Orange Marmalade",
+    "downloaded": true
+  },
+  {
+    "part": 4,
+    "file": "03-agrumea-farm-sicilian-caponata.webp",
+    "kind": "image",
+    "url": "https://images.prismic.io/agrumea-site/ahvhTgeQX7-eWdI0_caponata_result.webp?auto=format%2Ccompress&w=640",
+    "width": 355,
+    "height": 523,
+    "alt": "Agrumea Farm - Sicilian Caponata",
+    "downloaded": true
+  },
+  {
+    "part": 4,
+    "file": "04-agrumea-farm-iblean-red-pesto.webp",
+    "kind": "image",
+    "url": "https://images.prismic.io/agrumea-site/ahvhfQeQX7-eWdI__pesto-rosso_result.webp?auto=format%2Ccompress&w=640",
+    "width": 287,
+    "height": 400,
+    "alt": "Agrumea Farm - Iblean Red Pesto",
+    "downloaded": true
+  },
+  {
+    "part": 4,
+    "file": "05-extra-strawberry-and-goji-berry-.webp",
+    "kind": "image",
+    "url": "https://images.prismic.io/agrumea-site/ahvheAeQX7-eWdI6_fragole_result.webp?auto=format%2Ccompress&w=640",
+    "width": 187,
+    "height": 220,
+    "alt": "Extra Strawberry and Goji Berry Jam",
+    "downloaded": true
+  },
+  {
+    "part": 4,
+    "file": "06-agrumea-farm-crema-splamabile-al.webp",
+    "kind": "image",
+    "url": "https://images.prismic.io/agrumea-site/ahvhfweQX7-eWdJB_pesto_result.webp?auto=format%2Ccompress&w=640",
+    "width": 133,
+    "height": 196,
+    "alt": "Agrumea Farm - Crema splamabile al pistacchio",
+    "downloaded": true
+  },
+  {
+    "part": 4,
+    "file": "07-gelsi-neri.webp",
+    "kind": "image",
+    "url": "https://images.prismic.io/agrumea-site/ahvhegeQX7-eWdI8_gelsi_result.webp?auto=format%2Ccompress&w=640",
+    "width": 146,
+    "height": 203,
+    "alt": "GELSI NERI",
+    "downloaded": true
+  },
+  {
+    "part": 4,
+    "file": "08-agrumea-farm-sweet-and-sour-onio.webp",
+    "kind": "image",
+    "url": "https://images.prismic.io/agrumea-site/ahvhdQeQX7-eWdI3_cipolla_result.webp?auto=format%2Ccompress&w=640",
+    "width": 184,
+    "height": 217,
+    "alt": "Agrumea Farm - Sweet and Sour Onions",
+    "downloaded": true
+  },
+  {
+    "part": 4,
+    "file": "09-mennullata-almond-spread.webp",
+    "kind": "image",
+    "url": "https://images.prismic.io/agrumea-site/ahvhfAeQX7-eWdI-_mandorla_result.webp?auto=format%2Ccompress&w=640",
+    "width": 133,
+    "height": 196,
+    "alt": "Mennullata - Almond Spread",
+    "downloaded": true
+  },
+  {
+    "part": 4,
+    "file": "10-extra-pear-and-cinnamon-jam.webp",
+    "kind": "image",
+    "url": "https://images.prismic.io/agrumea-site/ahvhgQeQX7-eWdJD_pera_result.webp?auto=format%2Ccompress&w=640",
+    "width": 146,
+    "height": 203,
+    "alt": "Extra Pear and Cinnamon Jam",
+    "downloaded": true
+  },
+  {
+    "part": 4,
+    "file": "11-canvas.png",
+    "kind": "canvas",
+    "url": null,
+    "width": 197,
+    "height": 273,
+    "downloaded": true
+  },
+  {
+    "part": 4,
+    "file": "12-canvas.png",
+    "kind": "canvas",
+    "url": null,
+    "width": 411,
+    "height": 485,
+    "downloaded": true
+  },
+  {
+    "part": 4,
+    "file": "13-canvas.png",
+    "kind": "canvas",
+    "url": null,
+    "width": 355,
+    "height": 523,
+    "downloaded": true
+  },
+  {
+    "part": 4,
+    "file": "14-canvas.png",
+    "kind": "canvas",
+    "url": null,
+    "width": 287,
+    "height": 400,
+    "downloaded": true
+  },
+  {
+    "part": 4,
+    "file": "15-canvas.png",
+    "kind": "canvas",
+    "url": null,
+    "width": 187,
+    "height": 220,
+    "downloaded": true
+  },
+  {
+    "part": 4,
+    "file": "16-canvas.png",
+    "kind": "canvas",
+    "url": null,
+    "width": 133,
+    "height": 196,
+    "downloaded": true
+  },
+  {
+    "part": 4,
+    "file": "17-canvas.png",
+    "kind": "canvas",
+    "url": null,
+    "width": 146,
+    "height": 203,
+    "downloaded": true
+  },
+  {
+    "part": 4,
+    "file": "18-canvas.png",
+    "kind": "canvas",
+    "url": null,
+    "width": 184,
+    "height": 217,
+    "downloaded": true
+  },
+  {
+    "part": 4,
+    "file": "19-canvas.png",
+    "kind": "canvas",
+    "url": null,
+    "width": 133,
+    "height": 196,
+    "downloaded": true
+  },
+  {
+    "part": 4,
+    "file": "20-canvas.png",
+    "kind": "canvas",
+    "url": null,
+    "width": 146,
+    "height": 203,
+    "downloaded": true
+  },
+  {
+    "part": 5,
+    "file": "01-webgl-scene.png",
+    "kind": "canvas",
+    "url": null,
+    "width": 411,
+    "height": 485,
+    "downloaded": true
+  },
+  {
+    "part": 5,
+    "file": "02-webgl-scene.png",
+    "kind": "canvas",
+    "url": null,
+    "width": 355,
+    "height": 523,
+    "downloaded": true
+  },
+  {
+    "part": 5,
+    "file": "03-webgl-scene.png",
+    "kind": "canvas",
+    "url": null,
+    "width": 287,
+    "height": 400,
+    "downloaded": true
+  },
+  {
+    "part": 6,
+    "file": "01-webgl-scene.png",
+    "kind": "canvas",
+    "url": null,
+    "width": 411,
+    "height": 485,
+    "downloaded": true
+  },
+  {
+    "part": 6,
+    "file": "02-webgl-scene.png",
+    "kind": "canvas",
+    "url": null,
+    "width": 355,
+    "height": 523,
+    "downloaded": true
+  },
+  {
+    "part": 6,
+    "file": "03-webgl-scene.png",
+    "kind": "canvas",
+    "url": null,
+    "width": 287,
+    "height": 400,
+    "downloaded": true
+  },
+  {
+    "part": 7,
+    "file": "01-a-sicilian-lunch-featuring-produ.webp",
+    "kind": "image",
+    "url": "https://images.prismic.io/agrumea-site/aiF5XQeQX7-eWvFc_foto_result.webp?auto=format%2Ccompress&rect=0%2C0%2C1920%2C1440&w=2400",
+    "width": 1512,
+    "height": 1238,
+    "alt": "A Sicilian lunch featuring produce from Agrumea Farm",
+    "downloaded": true
+  },
+  {
+    "part": 9,
+    "file": "01-picnic-with-sicilian-produce-jam.webp",
+    "kind": "image",
+    "url": "https://images.prismic.io/agrumea-site/aiHvzQeQX7-eWwLN_picnic2_result.webp?auto=format%2Ccompress&w=1920",
+    "width": 838,
+    "height": 773,
+    "alt": "Picnic with Sicilian produce – Jams and marmalades",
+    "downloaded": true
+  },
+  {
+    "part": 9,
+    "file": "02-orange-marmalade.webp",
+    "kind": "image",
+    "url": "https://images.prismic.io/agrumea-site/aiHjEweQX7-eWwIw_Frame42_result.webp?auto=format%2Ccompress&rect=1%2C0%2C734%2C962&w=828",
+    "width": 352,
+    "height": 460,
+    "alt": "Orange Marmalade",
+    "downloaded": true
+  },
+  {
+    "part": 9,
+    "file": "03-strawberry-and-goji-berry.webp",
+    "kind": "image",
+    "url": "https://images.prismic.io/agrumea-site/aiHltAeQX7-eWwJL_fragole_result.webp?auto=format%2Ccompress&rect=1%2C0%2C734%2C962&w=828",
+    "width": 352,
+    "height": 460,
+    "alt": "Strawberry and Goji Berry",
+    "downloaded": true
+  },
+  {
+    "part": 9,
+    "file": "04-extra-black-mulberry-jam.webp",
+    "kind": "image",
+    "url": "https://images.prismic.io/agrumea-site/aiHkXgeQX7-eWwI5_gelsineri_result.webp?auto=format%2Ccompress&rect=1%2C0%2C734%2C962&w=828",
+    "width": 352,
+    "height": 460,
+    "alt": "Extra Black Mulberry Jam",
+    "downloaded": true
+  },
+  {
+    "part": 9,
+    "file": "05-pear-and-cinnamon.webp",
+    "kind": "image",
+    "url": "https://images.prismic.io/agrumea-site/aiHmlweQX7-eWwJR_pera_result.webp?auto=format%2Ccompress&rect=1%2C0%2C734%2C962&w=828",
+    "width": 352,
+    "height": 460,
+    "alt": "Pear and Cinnamon",
+    "downloaded": true
+  },
+  {
+    "part": 10,
+    "file": "01-pistachio-cream.avif",
+    "kind": "image",
+    "url": "https://images.prismic.io/agrumea-site/aj0umFbRV8_Qf4LH_aiRHEgeQX7-eW8K6_prestorosso_result.avif?auto=format%2Ccompress&rect=1%2C0%2C734%2C962&w=828",
+    "width": 352,
+    "height": 460,
+    "alt": "Pistachio Cream",
+    "downloaded": true
+  },
+  {
+    "part": 10,
+    "file": "02-almond-spread.avif",
+    "kind": "image",
+    "url": "https://images.prismic.io/agrumea-site/aj0vFVbRV8_Qf4MP_aiRHEgeQX7-eW8K6_prestorosso_result.avif?auto=format%2Ccompress&rect=1%2C0%2C734%2C962&w=828",
+    "width": 352,
+    "height": 460,
+    "alt": "Almond Spread",
+    "downloaded": true
+  },
+  {
+    "part": 11,
+    "file": "01-aipuvweqx7-ew77t-fondo-salati-re.webp",
+    "kind": "image",
+    "url": "https://images.prismic.io/agrumea-site/aiPUVweQX7-eW77T_fondo_salati_result.webp?auto=format%2Ccompress&w=2400",
+    "width": 1512,
+    "height": 1226,
+    "downloaded": true
+  },
+  {
+    "part": 11,
+    "file": "02-sughi-pat-e-salse-con-ingredient.webp",
+    "kind": "image",
+    "url": "https://images.prismic.io/agrumea-site/aiPUYAeQX7-eW77U_primopianosalati_result.webp?auto=format%2Ccompress&w=1600",
+    "width": 1512,
+    "height": 1543,
+    "alt": "Sughi, patè e salse con ingredienti siciliani",
+    "downloaded": true
+  },
+  {
+    "part": 12,
+    "file": "01-pistachio-pesto.webp",
+    "kind": "image",
+    "url": "https://images.prismic.io/agrumea-site/aiRE7geQX7-eW8Ku_smaraldo_result.webp?auto=format%2Ccompress&rect=1%2C0%2C734%2C962&w=828",
+    "width": 352,
+    "height": 460,
+    "alt": "Pistachio Pesto",
+    "downloaded": true
+  },
+  {
+    "part": 12,
+    "file": "02-sicilian-caponata.webp",
+    "kind": "image",
+    "url": "https://images.prismic.io/agrumea-site/aiRGHgeQX7-eW8K0_sinfonia_result.webp?auto=format%2Ccompress&rect=1%2C0%2C734%2C962&w=828",
+    "width": 352,
+    "height": 460,
+    "alt": "Sicilian Caponata",
+    "downloaded": true
+  },
+  {
+    "part": 12,
+    "file": "03-iblean-red-pesto.webp",
+    "kind": "image",
+    "url": "https://images.prismic.io/agrumea-site/aiRHEgeQX7-eW8K6_prestorosso_result.webp?auto=format%2Ccompress&rect=1%2C0%2C734%2C962&w=828",
+    "width": 352,
+    "height": 460,
+    "alt": "Iblean Red Pesto",
+    "downloaded": true
+  },
+  {
+    "part": 12,
+    "file": "04-sweet-and-sour-onions.webp",
+    "kind": "image",
+    "url": "https://images.prismic.io/agrumea-site/aiRFeQeQX7-eW8Kx_cipollsa_result.webp?auto=format%2Ccompress&rect=1%2C0%2C734%2C962&w=828",
+    "width": 352,
+    "height": 460,
+    "alt": "Sweet and Sour Onions",
+    "downloaded": true
+  },
+  {
+    "part": 13,
+    "file": "01-single-serve-flavours-for-breakf.webp",
+    "kind": "image",
+    "url": "https://images.prismic.io/agrumea-site/aiSJmgeQX7-eW8Qx_monodose.webp?auto=format%2Ccompress&w=2400",
+    "width": 960,
+    "height": 753,
+    "alt": "Single-serve flavours for breakfasts in hotels and B&Bs",
+    "downloaded": true
+  },
+  {
+    "part": 15,
+    "file": "01-logotipo.svg",
+    "kind": "image",
+    "url": "https://agrumea-site.cdn.prismic.io/agrumea-site/aifLAAeQX7-eXAKd_logotipo.svg",
+    "width": 1083,
+    "height": 357,
+    "alt": "logotipo",
+    "downloaded": true
+  },
+  {
+    "part": 15,
+    "file": "02-logo.svg",
+    "kind": "image",
+    "url": "https://agrumea-site.cdn.prismic.io/agrumea-site/aifLDAeQX7-eXAKh_simbolo.svg",
+    "width": 91,
+    "height": 95,
+    "alt": "logo",
+    "downloaded": true
+  },
+  {
+    "part": 16,
+    "file": "01-production-of-sicilian-citrus-fr.webp",
+    "kind": "image",
+    "url": "https://images.prismic.io/agrumea-site/aiwEEalQnVZVESdk_limoni_result.webp?auto=format%2Ccompress&rect=0%2C0%2C1920%2C1440&w=2400",
+    "width": 1512,
+    "height": 1238,
+    "alt": "Production of Sicilian citrus fruits and nuts",
+    "downloaded": true
+  },
+  {
+    "part": 19,
+    "file": "01-aj06evbrv8-qf4yp-frame86-result.webp",
+    "kind": "image",
+    "url": "https://images.prismic.io/agrumea-site/aj06EVbRV8_Qf4Yp_Frame86_result.webp?auto=format%2Ccompress&w=2400",
+    "width": 1217,
+    "height": 661,
+    "downloaded": true
+  },
+  {
+    "part": 19,
+    "file": "02-aj06evbrv8-qf4yq-frame87-result.webp",
+    "kind": "image",
+    "url": "https://images.prismic.io/agrumea-site/aj06EVbRV8_Qf4Yq_Frame87_result.webp?auto=format%2Ccompress&w=2400",
+    "width": 1217,
+    "height": 661,
+    "downloaded": true
+  },
+  {
+    "part": 19,
+    "file": "03-gjcs5efipn-hxgmj-piantaagrumi-re.webp",
+    "kind": "image",
+    "url": "https://images.prismic.io/agrumea-site/GJcS5EfIPn_hXgmJ_piantaagrumi_result.webp?auto=format%2Ccompress&w=2400",
+    "width": 1217,
+    "height": 661,
+    "downloaded": true
+  },
+  {
+    "part": 21,
+    "file": "01-an-experience-of-places-and-flav.webp",
+    "kind": "image",
+    "url": "https://images.prismic.io/agrumea-site/aiq0MqlQnVZVENrK_experience_result.webp?auto=format%2Ccompress&rect=0%2C0%2C1920%2C1440&w=2400",
+    "width": 1512,
+    "height": 1238,
+    "alt": "An experience of places and flavours in Sicily",
+    "downloaded": true
+  },
+  {
+    "part": 24,
+    "file": "01-agrumea-farm-esperienza-il-perco.webp",
+    "kind": "image",
+    "url": "https://images.prismic.io/agrumea-site/aivBdalQnVZVERGJ_arance_result.webp?auto=format%2Ccompress&w=1920",
+    "width": 413,
+    "height": 791,
+    "alt": "Agrumea Farm  - Esperienza - Il Percorso dell'Oro",
+    "downloaded": true
+  },
+  {
+    "part": 24,
+    "file": "02-agrumea-farm-esperienza-officina.webp",
+    "kind": "image",
+    "url": "https://images.prismic.io/agrumea-site/aiu8IalQnVZVEQ9V_vasetto_result.webp?auto=format%2Ccompress&w=1920",
+    "width": 413,
+    "height": 791,
+    "alt": "Agrumea Farm - Esperienza - Officina del Gusto",
+    "downloaded": true
+  },
+  {
+    "part": 25,
+    "file": "01-agrumea-farm-a-sicilian-farm-and.webp",
+    "kind": "image",
+    "url": "https://images.prismic.io/agrumea-site/aivGNKlQnVZVERR7_chisiamo_result.webp?auto=format%2Ccompress&rect=0%2C0%2C1920%2C1440&w=2400",
+    "width": 1512,
+    "height": 1238,
+    "alt": "Agrumea Farm – A Sicilian farm and food production business",
+    "downloaded": true
+  },
+  {
+    "part": 27,
+    "file": "01-svg.svg",
+    "kind": "svg",
+    "url": null,
+    "width": 281,
+    "height": 304,
+    "downloaded": true
+  },
+  {
+    "part": 27,
+    "file": "02-svg.svg",
+    "kind": "svg",
+    "url": null,
+    "width": 152,
+    "height": 201,
+    "downloaded": true
+  },
+  {
+    "part": 27,
+    "file": "03-svg.svg",
+    "kind": "svg",
+    "url": null,
+    "width": 247,
+    "height": 288,
+    "downloaded": true
+  },
+  {
+    "part": 27,
+    "file": "04-svg.svg",
+    "kind": "svg",
+    "url": null,
+    "width": 729,
+    "height": 711,
+    "downloaded": true
+  },
+  {
+    "part": 29,
+    "file": "01-aivxv6lqnvzver1t-fondo-result.webp",
+    "kind": "image",
+    "url": "https://images.prismic.io/agrumea-site/aivXv6lQnVZVER1t_fondo_result.webp?auto=format%2Ccompress&w=2400",
+    "width": 1512,
+    "height": 1226,
+    "downloaded": true
+  },
+  {
+    "part": 29,
+    "file": "02-sebastiano-piazza.webp",
+    "kind": "image",
+    "url": "https://images.prismic.io/agrumea-site/aivdLKlQnVZVER_r_sebastiano_result.webp?auto=format%2Ccompress&w=1280",
+    "width": 1757,
+    "height": 1537,
+    "alt": "Sebastiano Piazza",
+    "downloaded": true
+  },
+  {
+    "part": 31,
+    "file": "01-agrumea-farm-jars.webp",
+    "kind": "image",
+    "url": "https://images.prismic.io/agrumea-site/aivfU6lQnVZVESDc_barattolisalati2_result.webp?auto=format%2Ccompress&w=2400",
+    "width": 960,
+    "height": 969,
+    "alt": "Agrumea Farm Jars",
+    "downloaded": true
+  },
+  {
+    "part": 32,
+    "file": "01-svg.svg",
+    "kind": "svg",
+    "url": null,
+    "width": 288,
+    "height": 307,
+    "downloaded": true
+  },
+  {
+    "part": 32,
+    "file": "02-svg.svg",
+    "kind": "svg",
+    "url": null,
+    "width": 197,
+    "height": 142,
+    "downloaded": true
+  },
+  {
+    "part": 32,
+    "file": "03-svg.svg",
+    "kind": "svg",
+    "url": null,
+    "width": 293,
+    "height": 294,
+    "downloaded": true
+  },
+  {
+    "part": 32,
+    "file": "04-svg.svg",
+    "kind": "svg",
+    "url": null,
+    "width": 353,
+    "height": 344,
+    "downloaded": true
+  },
+  {
+    "part": 32,
+    "file": "05-svg.svg",
+    "kind": "svg",
+    "url": null,
+    "width": 249,
+    "height": 257,
+    "downloaded": true
+  },
+  {
+    "part": 32,
+    "file": "06-svg.svg",
+    "kind": "svg",
+    "url": null,
+    "width": 247,
+    "height": 247,
+    "downloaded": true
+  },
+  {
+    "part": 32,
+    "file": "07-svg.svg",
+    "kind": "svg",
+    "url": null,
+    "width": 304,
+    "height": 421,
+    "downloaded": true
+  },
+  {
+    "part": 32,
+    "file": "08-svg.svg",
+    "kind": "svg",
+    "url": null,
+    "width": 215,
+    "height": 158,
+    "downloaded": true
+  },
+  {
+    "part": 32,
+    "file": "09-svg.svg",
+    "kind": "svg",
+    "url": null,
+    "width": 148,
+    "height": 189,
+    "downloaded": true
+  },
+  {
+    "part": 32,
+    "file": "10-svg.svg",
+    "kind": "svg",
+    "url": null,
+    "width": 332,
+    "height": 337,
+    "downloaded": true
+  },
+  {
+    "part": 32,
+    "file": "11-svg.svg",
+    "kind": "svg",
+    "url": null,
+    "width": 271,
+    "height": 277,
+    "downloaded": true
+  },
+  {
+    "part": 43,
+    "file": "01-smeraldo-pistachio-pesto.webp",
+    "kind": "image",
+    "url": "https://images.prismic.io/agrumea-site/ahvhgweQX7-eWdJF_Pesto-salato_result.webp?auto=format,compress",
+    "width": 475,
+    "height": 764,
+    "alt": "Smeraldo - Pistachio pesto",
+    "downloaded": true
+  },
+  {
+    "part": 43,
+    "file": "02-canvas.png",
+    "kind": "canvas",
+    "url": null,
+    "width": 475,
+    "height": 764,
+    "downloaded": true
+  },
+  {
+    "part": 44,
+    "file": "01-webgl-scene.png",
+    "kind": "canvas",
+    "url": null,
+    "width": 453,
+    "height": 225,
+    "downloaded": true
+  },
+  {
+    "part": 46,
+    "file": "01-sicilian-caponata.webp",
+    "kind": "image",
+    "url": "https://images.prismic.io/agrumea-site/aiRGHgeQX7-eW8K0_sinfonia_result.webp?auto=format%2Ccompress&rect=1%2C0%2C734%2C962&w=828",
+    "width": 352,
+    "height": 460,
+    "alt": "Sicilian Caponata",
+    "downloaded": true
+  },
+  {
+    "part": 46,
+    "file": "02-iblean-red-pesto.webp",
+    "kind": "image",
+    "url": "https://images.prismic.io/agrumea-site/aiRHEgeQX7-eW8K6_prestorosso_result.webp?auto=format%2Ccompress&rect=1%2C0%2C734%2C962&w=828",
+    "width": 352,
+    "height": 460,
+    "alt": "Iblean Red Pesto",
+    "downloaded": true
+  },
+  {
+    "part": 46,
+    "file": "03-sweet-and-sour-onions.webp",
+    "kind": "image",
+    "url": "https://images.prismic.io/agrumea-site/aiRFeQeQX7-eW8Kx_cipollsa_result.webp?auto=format%2Ccompress&rect=1%2C0%2C734%2C962&w=828",
+    "width": 352,
+    "height": 460,
+    "alt": "Sweet and Sour Onions",
+    "downloaded": true
+  },
+  {
+    "part": 46,
+    "file": "04-orange-marmalade.webp",
+    "kind": "image",
+    "url": "https://images.prismic.io/agrumea-site/aiHjEweQX7-eWwIw_Frame42_result.webp?auto=format%2Ccompress&rect=1%2C0%2C734%2C962&w=828",
+    "width": 352,
+    "height": 460,
+    "alt": "Orange Marmalade",
+    "downloaded": true
+  },
+  {
+    "part": 46,
+    "file": "05-strawberry-and-goji-berry.webp",
+    "kind": "image",
+    "url": "https://images.prismic.io/agrumea-site/aiHltAeQX7-eWwJL_fragole_result.webp?auto=format%2Ccompress&rect=1%2C0%2C734%2C962&w=828",
+    "width": 352,
+    "height": 460,
+    "alt": "Strawberry and Goji Berry",
+    "downloaded": true
+  },
+  {
+    "part": 46,
+    "file": "06-pistachio-cream.avif",
+    "kind": "image",
+    "url": "https://images.prismic.io/agrumea-site/aj0umFbRV8_Qf4LH_aiRHEgeQX7-eW8K6_prestorosso_result.avif?auto=format%2Ccompress&rect=1%2C0%2C734%2C962&w=828",
+    "width": 352,
+    "height": 460,
+    "alt": "Pistachio Cream",
+    "downloaded": true
+  },
+  {
+    "part": 46,
+    "file": "07-extra-black-mulberry-jam.webp",
+    "kind": "image",
+    "url": "https://images.prismic.io/agrumea-site/aiHkXgeQX7-eWwI5_gelsineri_result.webp?auto=format%2Ccompress&rect=1%2C0%2C734%2C962&w=828",
+    "width": 352,
+    "height": 460,
+    "alt": "Extra Black Mulberry Jam",
+    "downloaded": true
+  },
+  {
+    "part": 46,
+    "file": "08-almond-spread.avif",
+    "kind": "image",
+    "url": "https://images.prismic.io/agrumea-site/aj0vFVbRV8_Qf4MP_aiRHEgeQX7-eW8K6_prestorosso_result.avif?auto=format%2Ccompress&rect=1%2C0%2C734%2C962&w=828",
+    "width": 352,
+    "height": 460,
+    "alt": "Almond Spread",
+    "downloaded": true
+  },
+  {
+    "part": 46,
+    "file": "09-pear-and-cinnamon.webp",
+    "kind": "image",
+    "url": "https://images.prismic.io/agrumea-site/aiHmlweQX7-eWwJR_pera_result.webp?auto=format%2Ccompress&rect=1%2C0%2C734%2C962&w=828",
+    "width": 352,
+    "height": 460,
+    "alt": "Pear and Cinnamon",
+    "downloaded": true
+  },
+  {
+    "part": 47,
+    "file": "01-sliced-orange-marmalade.webp",
+    "kind": "image",
+    "url": "https://images.prismic.io/agrumea-site/ahvgwQeQX7-eWdIy_arancia_result.webp?auto=format,compress",
+    "width": 475,
+    "height": 764,
+    "alt": "Sliced Orange Marmalade",
+    "downloaded": true
+  },
+  {
+    "part": 47,
+    "file": "02-canvas.png",
+    "kind": "canvas",
+    "url": null,
+    "width": 475,
+    "height": 764,
+    "downloaded": true
+  },
+  {
+    "part": 48,
+    "file": "01-webgl-scene.png",
+    "kind": "canvas",
+    "url": null,
+    "width": 453,
+    "height": 225,
+    "downloaded": true
+  },
+  {
+    "part": 50,
+    "file": "01-agrumea-farm-sicilian-caponata.webp",
+    "kind": "image",
+    "url": "https://images.prismic.io/agrumea-site/ahvhTgeQX7-eWdI0_caponata_result.webp?auto=format,compress",
+    "width": 475,
+    "height": 764,
+    "alt": "Agrumea Farm - Sicilian Caponata",
+    "downloaded": true
+  },
+  {
+    "part": 50,
+    "file": "02-canvas.png",
+    "kind": "canvas",
+    "url": null,
+    "width": 475,
+    "height": 764,
+    "downloaded": true
+  },
+  {
+    "part": 51,
+    "file": "01-webgl-scene.png",
+    "kind": "canvas",
+    "url": null,
+    "width": 453,
+    "height": 225,
+    "downloaded": true
+  },
+  {
+    "part": 53,
+    "file": "01-agrumea-farm-iblean-red-pesto.webp",
+    "kind": "image",
+    "url": "https://images.prismic.io/agrumea-site/ahvhfQeQX7-eWdI__pesto-rosso_result.webp?auto=format,compress",
+    "width": 475,
+    "height": 764,
+    "alt": "Agrumea Farm - Iblean Red Pesto",
+    "downloaded": true
+  },
+  {
+    "part": 53,
+    "file": "02-canvas.png",
+    "kind": "canvas",
+    "url": null,
+    "width": 475,
+    "height": 764,
+    "downloaded": true
+  },
+  {
+    "part": 54,
+    "file": "01-webgl-scene.png",
+    "kind": "canvas",
+    "url": null,
+    "width": 453,
+    "height": 225,
+    "downloaded": true
+  },
+  {
+    "part": 56,
+    "file": "01-extra-strawberry-and-goji-berry-.webp",
+    "kind": "image",
+    "url": "https://images.prismic.io/agrumea-site/ahvheAeQX7-eWdI6_fragole_result.webp?auto=format,compress",
+    "width": 475,
+    "height": 764,
+    "alt": "Extra Strawberry and Goji Berry Jam",
+    "downloaded": true
+  },
+  {
+    "part": 56,
+    "file": "02-canvas.png",
+    "kind": "canvas",
+    "url": null,
+    "width": 475,
+    "height": 764,
+    "downloaded": true
+  },
+  {
+    "part": 57,
+    "file": "01-webgl-scene.png",
+    "kind": "canvas",
+    "url": null,
+    "width": 453,
+    "height": 225,
+    "downloaded": true
+  },
+  {
+    "part": 59,
+    "file": "01-agrumea-farm-crema-splamabile-al.webp",
+    "kind": "image",
+    "url": "https://images.prismic.io/agrumea-site/ahvhfweQX7-eWdJB_pesto_result.webp?auto=format,compress",
+    "width": 475,
+    "height": 764,
+    "alt": "Agrumea Farm - Crema splamabile al pistacchio",
+    "downloaded": true
+  },
+  {
+    "part": 59,
+    "file": "02-canvas.png",
+    "kind": "canvas",
+    "url": null,
+    "width": 475,
+    "height": 764,
+    "downloaded": true
+  },
+  {
+    "part": 60,
+    "file": "01-webgl-scene.png",
+    "kind": "canvas",
+    "url": null,
+    "width": 453,
+    "height": 225,
+    "downloaded": true
+  },
+  {
+    "part": 62,
+    "file": "01-gelsi-neri.webp",
+    "kind": "image",
+    "url": "https://images.prismic.io/agrumea-site/ahvhegeQX7-eWdI8_gelsi_result.webp?auto=format,compress",
+    "width": 475,
+    "height": 764,
+    "alt": "GELSI NERI",
+    "downloaded": true
+  },
+  {
+    "part": 62,
+    "file": "02-canvas.png",
+    "kind": "canvas",
+    "url": null,
+    "width": 475,
+    "height": 764,
+    "downloaded": true
+  },
+  {
+    "part": 63,
+    "file": "01-webgl-scene.png",
+    "kind": "canvas",
+    "url": null,
+    "width": 453,
+    "height": 225,
+    "downloaded": true
+  },
+  {
+    "part": 65,
+    "file": "01-agrumea-farm-sweet-and-sour-onio.webp",
+    "kind": "image",
+    "url": "https://images.prismic.io/agrumea-site/ahvhdQeQX7-eWdI3_cipolla_result.webp?auto=format,compress",
+    "width": 475,
+    "height": 764,
+    "alt": "Agrumea Farm - Sweet and Sour Onions",
+    "downloaded": true
+  },
+  {
+    "part": 65,
+    "file": "02-canvas.png",
+    "kind": "canvas",
+    "url": null,
+    "width": 475,
+    "height": 764,
+    "downloaded": true
+  },
+  {
+    "part": 66,
+    "file": "01-webgl-scene.png",
+    "kind": "canvas",
+    "url": null,
+    "width": 453,
+    "height": 225,
+    "downloaded": true
+  },
+  {
+    "part": 68,
+    "file": "01-mennullata-almond-spread.webp",
+    "kind": "image",
+    "url": "https://images.prismic.io/agrumea-site/ahvhfAeQX7-eWdI-_mandorla_result.webp?auto=format,compress",
+    "width": 475,
+    "height": 764,
+    "alt": "Mennullata - Almond Spread",
+    "downloaded": true
+  },
+  {
+    "part": 68,
+    "file": "02-canvas.png",
+    "kind": "canvas",
+    "url": null,
+    "width": 475,
+    "height": 764,
+    "downloaded": true
+  },
+  {
+    "part": 69,
+    "file": "01-webgl-scene.png",
+    "kind": "canvas",
+    "url": null,
+    "width": 453,
+    "height": 225,
+    "downloaded": true
+  },
+  {
+    "part": 70,
+    "file": "01-extra-pear-and-cinnamon-jam.webp",
+    "kind": "image",
+    "url": "https://images.prismic.io/agrumea-site/ahvhgQeQX7-eWdJD_pera_result.webp?auto=format,compress",
+    "width": 475,
+    "height": 764,
+    "alt": "Extra Pear and Cinnamon Jam",
+    "downloaded": true
+  },
+  {
+    "part": 70,
+    "file": "02-canvas.png",
+    "kind": "canvas",
+    "url": null,
+    "width": 475,
+    "height": 764,
+    "downloaded": true
+  },
+  {
+    "part": 71,
+    "file": "01-webgl-scene.png",
+    "kind": "canvas",
+    "url": null,
+    "width": 453,
+    "height": 225,
+    "downloaded": true
+  },
+  {
+    "part": "all",
+    "file": "l",
+    "kind": "font",
+    "url": "https://use.typekit.net/af/32a3a5/00000000000000007735c074/31/l?primer=7cdcb44be4a7db8877ffa5c0007b8dd865b3bbc383831fe2ea177f62257a9191&fvd=n6&v=3",
+    "downloaded": true
+  },
+  {
+    "part": "all",
+    "file": "d",
+    "kind": "font",
+    "url": "https://use.typekit.net/af/32a3a5/00000000000000007735c074/31/d?primer=7cdcb44be4a7db8877ffa5c0007b8dd865b3bbc383831fe2ea177f62257a9191&fvd=n6&v=3",
+    "downloaded": true
+  },
+  {
+    "part": "all",
+    "file": "a",
+    "kind": "font",
+    "url": "https://use.typekit.net/af/32a3a5/00000000000000007735c074/31/a?primer=7cdcb44be4a7db8877ffa5c0007b8dd865b3bbc383831fe2ea177f62257a9191&fvd=n6&v=3",
+    "downloaded": true
+  },
+  {
+    "part": "all",
+    "file": "l-2",
+    "kind": "font",
+    "url": "https://use.typekit.net/af/e1f115/00000000000000007735c082/31/l?primer=7cdcb44be4a7db8877ffa5c0007b8dd865b3bbc383831fe2ea177f62257a9191&fvd=n4&v=3",
+    "downloaded": true
+  },
+  {
+    "part": "all",
+    "file": "d-2",
+    "kind": "font",
+    "url": "https://use.typekit.net/af/e1f115/00000000000000007735c082/31/d?primer=7cdcb44be4a7db8877ffa5c0007b8dd865b3bbc383831fe2ea177f62257a9191&fvd=n4&v=3",
+    "downloaded": true
+  },
+  {
+    "part": "all",
+    "file": "a-2",
+    "kind": "font",
+    "url": "https://use.typekit.net/af/e1f115/00000000000000007735c082/31/a?primer=7cdcb44be4a7db8877ffa5c0007b8dd865b3bbc383831fe2ea177f62257a9191&fvd=n4&v=3",
+    "downloaded": true
+  },
+  {
+    "part": "all",
+    "file": "l-3",
+    "kind": "font",
+    "url": "https://use.typekit.net/af/c59ffc/00000000000000007735ce7b/31/l?primer=7cdcb44be4a7db8877ffa5c0007b8dd865b3bbc383831fe2ea177f62257a9191&fvd=n4&v=3",
+    "downloaded": true
+  },
+  {
+    "part": "all",
+    "file": "d-3",
+    "kind": "font",
+    "url": "https://use.typekit.net/af/c59ffc/00000000000000007735ce7b/31/d?primer=7cdcb44be4a7db8877ffa5c0007b8dd865b3bbc383831fe2ea177f62257a9191&fvd=n4&v=3",
+    "downloaded": true
+  },
+  {
+    "part": "all",
+    "file": "a-3",
+    "kind": "font",
+    "url": "https://use.typekit.net/af/c59ffc/00000000000000007735ce7b/31/a?primer=7cdcb44be4a7db8877ffa5c0007b8dd865b3bbc383831fe2ea177f62257a9191&fvd=n4&v=3",
+    "downloaded": true
+  }
+]

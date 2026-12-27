@@ -1,0 +1,4 @@
+/* The site's own fonts, pointing at the files in fonts/. Check each font's licence before you ship it. */
+@font-face { font-family: ivystyle-sans; src: url("fonts/l") format("woff2"), url("fonts/d") format("woff"), url("fonts/a") format("opentype"); font-display: swap; font-style: normal; font-weight: 600; font-stretch: normal; }
+@font-face { font-family: ivystyle-sans; src: url("fonts/l-2") format("woff2"), url("fonts/d-2") format("woff"), url("fonts/a-2") format("opentype"); font-display: swap; font-style: normal; font-weight: 400; font-stretch: normal; }
+@font-face { font-family: ivymode; src: url("fonts/l-3") format("woff2"), url("fonts/d-3") format("woff"), url("fonts/a-3") format("opentype"); font-display: swap; font-style: normal; font-weight: 400; font-stretch: normal; }
