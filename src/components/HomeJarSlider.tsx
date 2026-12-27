@@ -128,11 +128,6 @@ export default function HomeJarSlider() {
     stateRef.current.velocity = 0;
     stateRef.current.startTarget = stateRef.current.target;
     stateRef.current.moved = false;
-    try {
-      e.currentTarget.setPointerCapture(e.pointerId);
-    } catch {
-      // ignore
-    }
   };
 
   const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -141,9 +136,18 @@ export default function HomeJarSlider() {
     const stepDx = e.clientX - stateRef.current.lastX;
     stateRef.current.lastX = e.clientX;
     stateRef.current.velocity = stepDx;
-    if (Math.abs(dx) > 6) stateRef.current.moved = true;
-    const dragFactor = vw <= 480 ? 0.0052 : 0.003;
-    stateRef.current.target = stateRef.current.startTarget - dx * dragFactor;
+    if (!stateRef.current.moved && Math.abs(dx) > 6) {
+      stateRef.current.moved = true;
+      try {
+        e.currentTarget.setPointerCapture(e.pointerId);
+      } catch {
+        // ignore
+      }
+    }
+    if (stateRef.current.moved) {
+      const dragFactor = vw <= 480 ? 0.0052 : 0.003;
+      stateRef.current.target = stateRef.current.startTarget - dx * dragFactor;
+    }
   };
 
   const onPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -320,15 +324,18 @@ export default function HomeJarSlider() {
 
       {/* Part 9: Scroll to discover */}
       <div className="jar-slider__overlay">
-        <p
+        <Link
+          href="/en/dispensa"
           className="jar-slider__hint"
           style={{
             opacity: mounted ? 1 : 0,
-            transform: mounted ? "translate(0px, 0px)" : "translate(0px, 28px)",
+            transform: mounted
+              ? "translate(-50%, 0px)"
+              : "translate(-50%, 28px)",
           }}
         >
           Scroll to discover
-        </p>
+        </Link>
       </div>
     </section>
   );
