@@ -76,7 +76,7 @@ export const PRODUCTS: ProductItem[] = [
     homeImg: "/assets/en-4/02-sliced-orange-marmalade.webp",
     homeLabelImg: "/assets/en-4/12-canvas.png",
     cardImg: "/assets/shared-6/04-orange-marmalade.webp",
-    hoverBg: "#ffe9d7",
+    hoverBg: "#ffd7b0",
     introParagraphs: [
       {
         parts: [
@@ -298,7 +298,7 @@ export const PRODUCTS: ProductItem[] = [
     homeImg: "/assets/en-4/08-agrumea-farm-sweet-and-sour-onio.webp",
     homeLabelImg: "/assets/en-4/18-canvas.png",
     cardImg: "/assets/shared-6/03-sweet-and-sour-onions.webp",
-    hoverBg: "#ffe9d7",
+    hoverBg: "#f6cfb7",
     introParagraphs: [
       {
         parts: [

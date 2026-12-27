@@ -21,10 +21,25 @@ export default function SiteHeader() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [isCompact, setIsCompact] = useState(false);
+  const [logoReady, setLogoReady] = useState(false);
 
   useEffect(() => {
     setMenuOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    const reveal = () => setLogoReady(true);
+    if ((window as unknown as { __agrumeaLoaded?: boolean }).__agrumeaLoaded) {
+      setLogoReady(true);
+      return;
+    }
+    window.addEventListener("agrumea:loader-done", reveal);
+    const fallback = setTimeout(reveal, 1350);
+    return () => {
+      window.removeEventListener("agrumea:loader-done", reveal);
+      clearTimeout(fallback);
+    };
+  }, []);
 
   useEffect(() => {
     const onScroll = () => {
@@ -85,7 +100,11 @@ export default function SiteHeader() {
                   aria-label="Agrumea Farm"
                   href="/en"
                 >
-                  <span className="site-header__logo-inner">
+                  <span
+                    className={`site-header__logo-inner ${
+                      logoReady ? "is-revealed" : ""
+                    }`}
+                  >
                     <svg
                       className="site-header__logo-svg"
                       viewBox="0 0 151 130"
@@ -266,14 +285,31 @@ export default function SiteHeader() {
         <div className="site-nav-backdrop">
           <nav aria-label="Main navigation" style={{ margin: "auto 0" }}>
             <ul className="site-nav-links">
-              {NAV_ITEMS.map((item) => {
+              {NAV_ITEMS.map((item, idx) => {
                 const isActive =
                   !item.external &&
                   (item.href === "/en"
                     ? pathname === "/en"
                     : pathname?.startsWith(item.href));
+                const innerLabel = (
+                  <span className="site-nav-link__roll">
+                    <span className="site-nav-link__text site-nav-link__text--top">
+                      {item.label}
+                    </span>
+                    <span
+                      className="site-nav-link__text site-nav-link__text--bot"
+                      aria-hidden="true"
+                    >
+                      {item.label}
+                    </span>
+                  </span>
+                );
                 return (
-                  <li key={item.href}>
+                  <li
+                    key={item.href}
+                    className="site-nav-item"
+                    style={{ transitionDelay: `${0.08 + idx * 0.045}s` }}
+                  >
                     {item.external ? (
                       <a
                         className="site-nav-link"
@@ -282,7 +318,7 @@ export default function SiteHeader() {
                         rel="noopener noreferrer"
                         onClick={() => setMenuOpen(false)}
                       >
-                        {item.label}
+                        {innerLabel}
                       </a>
                     ) : (
                       <Link
@@ -291,7 +327,7 @@ export default function SiteHeader() {
                         aria-current={isActive ? "page" : undefined}
                         onClick={() => setMenuOpen(false)}
                       >
-                        {item.label}
+                        {innerLabel}
                       </Link>
                     )}
                   </li>

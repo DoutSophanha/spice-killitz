@@ -33,9 +33,19 @@ export default function HomeJarSlider() {
     const updateVw = () => setVw(window.innerWidth);
     updateVw();
     window.addEventListener("resize", updateVw);
-    const t = setTimeout(() => setMounted(true), 120);
+    const reveal = () => setMounted(true);
+    if ((window as unknown as { __agrumeaLoaded?: boolean }).__agrumeaLoaded) {
+      const quick = setTimeout(reveal, 60);
+      return () => {
+        clearTimeout(quick);
+        window.removeEventListener("resize", updateVw);
+      };
+    }
+    window.addEventListener("agrumea:loader-done", reveal);
+    const fallback = setTimeout(reveal, 1350);
     return () => {
-      clearTimeout(t);
+      clearTimeout(fallback);
+      window.removeEventListener("agrumea:loader-done", reveal);
       window.removeEventListener("resize", updateVw);
     };
   }, []);
@@ -202,12 +212,11 @@ export default function HomeJarSlider() {
               const x = vw / 2 - jarW / 2 + rel * spacing;
               const yWave = isMobile ? jar.yRest * 0.55 : jar.yRest;
               const baseScale = Math.max(0.495, maxCenterScale - absRel * 0.27);
-              const scale = isHovered ? baseScale * 1.045 : baseScale;
               const blur = isHovered
-                ? Math.max(0, Math.min(4, (absRel - 0.1) * 1.4) * 0.35)
+                ? 0
                 : Math.min(4, Math.max(0, (absRel - 0.08) * 1.4));
               const brightness = isHovered
-                ? Math.min(1.12, Math.max(0.85, 1.1 - absRel * 0.1) + 0.04)
+                ? 1.08
                 : Math.max(0.7, 1.1 - absRel * 0.13);
               const rot = jar.tiltDir * (isMobile ? 11.5 : 15.59);
               const zIndex = isHovered ? 120 : Math.round(100 - absRel * 10);
@@ -216,12 +225,14 @@ export default function HomeJarSlider() {
                 <Link
                   key={jar.slug}
                   href={`/en/dispensa/${jar.slug}`}
-                  className="jar-slider__item"
+                  className={`jar-slider__item ${isHovered ? "is-hovered" : ""}`}
                   aria-label={jar.alt}
                   data-jar-slider-item=""
                   draggable={false}
                   onMouseEnter={() => setHoveredSlug(jar.slug)}
                   onMouseLeave={() => setHoveredSlug(null)}
+                  onFocus={() => setHoveredSlug(jar.slug)}
+                  onBlur={() => setHoveredSlug(null)}
                   onClick={(e) => {
                     if (stateRef.current.moved) {
                       e.preventDefault();
@@ -231,39 +242,42 @@ export default function HomeJarSlider() {
                     width: `${jarW}px`,
                     height: `${jarH}px`,
                     marginTop: `${-jarH / 2}px`,
-                    transform: `translate3d(${x}px, ${yWave}px, 0px) rotate(${rot}deg) scale(${scale})`,
+                    transform: `translate3d(${x}px, ${yWave}px, 0px) rotate(${rot}deg) scale(${baseScale})`,
                     filter: `brightness(${brightness.toFixed(3)}) blur(${blur.toFixed(2)}px)`,
                     zIndex,
                     opacity: mounted ? 1 : 0,
-                    transition: mounted
-                      ? "opacity 0.9s ease"
-                      : "opacity 0.9s ease",
                   }}
                 >
-                  {/* Base glass jar photograph */}
-                  <img
-                    className="jar-slider__item-img"
-                    src={jar.homeImg}
-                    alt={jar.alt}
-                    width={355}
-                    height={523}
-                    draggable={false}
-                  />
-                  {/* Exact 3D-wrapped cylindrical Agrumea Farm packaging label */}
-                  <img
-                    className="jar-slider__item-label"
-                    src={jar.homeLabelImg}
-                    alt=""
-                    aria-hidden="true"
-                    width={355}
-                    height={523}
-                    draggable={false}
-                  />
-                  {/* Subtle cylindrical glass sheen for realistic lighting depth */}
-                  <span
-                    className="jar-slider__item-sheen"
-                    aria-hidden="true"
-                  />
+                  <span className="jar-slider__item-inner">
+                    {/* Base glass jar photograph */}
+                    <img
+                      className="jar-slider__item-img"
+                      src={jar.homeImg}
+                      alt={jar.alt}
+                      width={355}
+                      height={523}
+                      draggable={false}
+                    />
+                    {/* Exact 3D-wrapped cylindrical Agrumea Farm packaging label */}
+                    <img
+                      className="jar-slider__item-label"
+                      src={jar.homeLabelImg}
+                      alt=""
+                      aria-hidden="true"
+                      width={355}
+                      height={523}
+                      draggable={false}
+                    />
+                    {/* Subtle cylindrical glass sheen for realistic lighting depth */}
+                    <span
+                      className="jar-slider__item-sheen"
+                      aria-hidden="true"
+                    />
+                  </span>
+                  <span className="jar-slider__item-badge" aria-hidden="true">
+                    <span className="jar-slider__item-badge-dot" />
+                    <span>{jar.name}</span>
+                  </span>
                 </Link>
               );
             })}
