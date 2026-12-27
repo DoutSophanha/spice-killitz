@@ -898,6 +898,8 @@ body {
 
 .page-intro--product {
   padding-top: calc(clamp(6rem, calc(6.25rem * 2), 999999px) + 15vh);
+  position: relative;
+  z-index: 1;
 }
 
 .page-intro--about-2 {
@@ -1120,6 +1122,7 @@ body {
   overflow-x: clip;
   position: relative;
   width: 100%;
+  z-index: 3;
 }
 
 .product-hero__stage {
@@ -1127,6 +1130,13 @@ body {
   height: 100dvh;
   min-height: 620px;
   position: relative;
+}
+
+.product-hero__title-wrap {
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: 1;
 }
 
 .product-hero__title {
@@ -1190,15 +1200,39 @@ body {
   position: absolute;
   transform: translateX(-50%) scale(1.25);
   width: clamp(380px, 24vw, 99999px);
-  z-index: 2;
+  z-index: 5;
   pointer-events: none;
 }
 
 .product-hero__jar-img {
+  aspect-ratio: auto 995 / 1600;
   display: block;
   height: 100%;
-  width: 100%;
+  inset: 0;
   object-fit: contain;
+  pointer-events: none;
+  position: absolute;
+  width: 100%;
+}
+
+.product-hero__jar-label {
+  aspect-ratio: auto 760 / 1222;
+  display: block;
+  height: 100%;
+  inset: 0;
+  object-fit: contain;
+  pointer-events: none;
+  position: absolute;
+  width: 100%;
+}
+
+.product-hero__jar-sheen {
+  border-radius: 10%;
+  inset: 24% 8% 8% 8%;
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+  position: absolute;
+  transition: background 0.18s linear;
 }
 
 .product-meta {
@@ -1415,6 +1449,32 @@ body {
   position: absolute;
   width: 100%;
   object-fit: contain;
+}
+
+.jar-slider__item-label {
+  aspect-ratio: auto 629 / 1012;
+  inset: 0;
+  display: block;
+  height: 100%;
+  max-width: 100%;
+  pointer-events: none;
+  position: absolute;
+  width: 100%;
+  object-fit: contain;
+}
+
+.jar-slider__item-sheen {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 14%,
+    rgba(255, 255, 255, 0.18) 28%,
+    rgba(255, 255, 255, 0) 44%
+  );
+  border-radius: 10%;
+  inset: 25% 7% 9% 7%;
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+  position: absolute;
 }
 
 /* ===========================

@@ -9,6 +9,9 @@ export interface ProductItem {
   categoryAriaLabel: string;
   categoryHref: string;
   jarImg: string;
+  jarLabelImg: string;
+  homeImg: string;
+  homeLabelImg: string;
   cardImg: string;
   hoverBg: string;
   introParagraphs: Array<{
@@ -32,6 +35,9 @@ export const PRODUCTS: ProductItem[] = [
     categoryAriaLabel: "Savoury",
     categoryHref: "/en/dispensa#salati",
     jarImg: "/assets/en-dispensa-smeraldo-2/01-smeraldo-pistachio-pesto.webp",
+    jarLabelImg: "/assets/en-dispensa-smeraldo-2/02-canvas.png",
+    homeImg: "/assets/en-4/01-smeraldo-pistachio-pesto.webp",
+    homeLabelImg: "/assets/en-4/11-canvas.png",
     cardImg: "/assets/en-dispensa-7/01-pistachio-pesto.webp",
     hoverBg: "#e6ffc7",
     introParagraphs: [
@@ -66,6 +72,9 @@ export const PRODUCTS: ProductItem[] = [
     categoryAriaLabel: "Marmelade and Jams",
     categoryHref: "/en/dispensa#marmellate",
     jarImg: "/assets/en-dispensa-marmellata_arancia-2/01-sliced-orange-marmalade.webp",
+    jarLabelImg: "/assets/en-dispensa-marmellata_arancia-2/02-canvas.png",
+    homeImg: "/assets/en-4/02-sliced-orange-marmalade.webp",
+    homeLabelImg: "/assets/en-4/12-canvas.png",
     cardImg: "/assets/shared-6/04-orange-marmalade.webp",
     hoverBg: "#ffe9d7",
     introParagraphs: [
@@ -95,6 +104,9 @@ export const PRODUCTS: ProductItem[] = [
     categoryAriaLabel: "Savoury",
     categoryHref: "/en/dispensa#salati",
     jarImg: "/assets/en-dispensa-caponata-2/01-agrumea-farm-sicilian-caponata.webp",
+    jarLabelImg: "/assets/en-dispensa-caponata-2/02-canvas.png",
+    homeImg: "/assets/en-4/03-agrumea-farm-sicilian-caponata.webp",
+    homeLabelImg: "/assets/en-4/13-canvas.png",
     cardImg: "/assets/shared-6/01-sicilian-caponata.webp",
     hoverBg: "#f0cfe5",
     introParagraphs: [
@@ -133,6 +145,9 @@ export const PRODUCTS: ProductItem[] = [
     categoryAriaLabel: "Savoury",
     categoryHref: "/en/dispensa#salati",
     jarImg: "/assets/en-dispensa-pestorosso-2/01-agrumea-farm-iblean-red-pesto.webp",
+    jarLabelImg: "/assets/en-dispensa-pestorosso-2/02-canvas.png",
+    homeImg: "/assets/en-4/04-agrumea-farm-iblean-red-pesto.webp",
+    homeLabelImg: "/assets/en-4/14-canvas.png",
     cardImg: "/assets/shared-6/02-iblean-red-pesto.webp",
     hoverBg: "#f8c8d0",
     introParagraphs: [
@@ -170,6 +185,9 @@ export const PRODUCTS: ProductItem[] = [
     categoryAriaLabel: "Marmelade and Jams",
     categoryHref: "/en/dispensa#marmellate",
     jarImg: "/assets/en-dispensa-fregole_bacche-2/01-extra-strawberry-and-goji-berry-.webp",
+    jarLabelImg: "/assets/en-dispensa-fregole_bacche-2/02-canvas.png",
+    homeImg: "/assets/en-4/05-extra-strawberry-and-goji-berry-.webp",
+    homeLabelImg: "/assets/en-4/15-canvas.png",
     cardImg: "/assets/shared-6/05-strawberry-and-goji-berry.webp",
     hoverBg: "#ffc6b8",
     introParagraphs: [
@@ -203,6 +221,9 @@ export const PRODUCTS: ProductItem[] = [
     categoryAriaLabel: "Spreadable Creams",
     categoryHref: "/en/dispensa#creme",
     jarImg: "/assets/en-dispensa-smeralda-2/01-agrumea-farm-crema-splamabile-al.webp",
+    jarLabelImg: "/assets/en-dispensa-smeralda-2/02-canvas.png",
+    homeImg: "/assets/en-4/06-agrumea-farm-crema-splamabile-al.webp",
+    homeLabelImg: "/assets/en-4/16-canvas.png",
     cardImg: "/assets/shared-6/06-pistachio-cream.avif",
     hoverBg: "#e6ffc7",
     introParagraphs: [
@@ -244,6 +265,9 @@ export const PRODUCTS: ProductItem[] = [
     categoryAriaLabel: "Marmelade and Jams",
     categoryHref: "/en/dispensa#marmellate",
     jarImg: "/assets/en-dispensa-gelsi_neri-2/01-gelsi-neri.webp",
+    jarLabelImg: "/assets/en-dispensa-gelsi_neri-2/02-canvas.png",
+    homeImg: "/assets/en-4/07-gelsi-neri.webp",
+    homeLabelImg: "/assets/en-4/17-canvas.png",
     cardImg: "/assets/shared-6/07-extra-black-mulberry-jam.webp",
     hoverBg: "#d7def2",
     introParagraphs: [
@@ -270,6 +294,9 @@ export const PRODUCTS: ProductItem[] = [
     categoryAriaLabel: "Savoury",
     categoryHref: "/en/dispensa#salati",
     jarImg: "/assets/en-dispensa-cipolla-2/01-agrumea-farm-sweet-and-sour-onio.webp",
+    jarLabelImg: "/assets/en-dispensa-cipolla-2/02-canvas.png",
+    homeImg: "/assets/en-4/08-agrumea-farm-sweet-and-sour-onio.webp",
+    homeLabelImg: "/assets/en-4/18-canvas.png",
     cardImg: "/assets/shared-6/03-sweet-and-sour-onions.webp",
     hoverBg: "#ffe9d7",
     introParagraphs: [
@@ -308,6 +335,9 @@ export const PRODUCTS: ProductItem[] = [
     categoryAriaLabel: "Spreadable Creams",
     categoryHref: "/en/dispensa#creme",
     jarImg: "/assets/en-dispensa-mennulata-2/01-mennullata-almond-spread.webp",
+    jarLabelImg: "/assets/en-dispensa-mennulata-2/02-canvas.png",
+    homeImg: "/assets/en-4/09-mennullata-almond-spread.webp",
+    homeLabelImg: "/assets/en-4/19-canvas.png",
     cardImg: "/assets/shared-6/08-almond-spread.avif",
     hoverBg: "#f0d6c5",
     introParagraphs: [
@@ -347,6 +377,9 @@ export const PRODUCTS: ProductItem[] = [
     categoryAriaLabel: "Marmelade and Jams",
     categoryHref: "/en/dispensa#marmellate",
     jarImg: "/assets/en-dispensa-pera_cannella-2/01-extra-pear-and-cinnamon-jam.webp",
+    jarLabelImg: "/assets/en-dispensa-pera_cannella-2/02-canvas.png",
+    homeImg: "/assets/en-4/10-extra-pear-and-cinnamon-jam.webp",
+    homeLabelImg: "/assets/en-4/20-canvas.png",
     cardImg: "/assets/shared-6/09-pear-and-cinnamon.webp",
     hoverBg: "#f1fbbf",
     introParagraphs: [

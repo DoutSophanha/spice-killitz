@@ -14,6 +14,7 @@ const SLIDE_IMAGES = [
 export default function PhotoSlider() {
   const viewportRef = useRef<HTMLDivElement>(null);
   const [offset, setOffset] = useState(0);
+  const [vw, setVw] = useState(1512);
   const dragState = useRef({
     dragging: false,
     startX: 0,
@@ -21,6 +22,13 @@ export default function PhotoSlider() {
     target: 0,
     current: 0,
   });
+
+  useEffect(() => {
+    const updateVw = () => setVw(window.innerWidth);
+    updateVw();
+    window.addEventListener("resize", updateVw);
+    return () => window.removeEventListener("resize", updateVw);
+  }, []);
 
   useEffect(() => {
     let raf = 0;
@@ -67,7 +75,6 @@ export default function PhotoSlider() {
     }
   };
 
-  const vw = typeof window !== "undefined" ? window.innerWidth : 1512;
   const slideW = vw <= 480 ? vw * 0.82 : vw * 0.61;
   const gap = 40;
   const step = slideW + gap;

@@ -44,6 +44,7 @@ export default function DispensaClient() {
   const picnicParallaxRef = useRef<HTMLDivElement>(null);
   const salatiFgRef = useRef<HTMLDivElement>(null);
   const monoParallaxRef = useRef<HTMLDivElement>(null);
+  const outroParallaxRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const prefersReduced =
@@ -95,6 +96,23 @@ export default function DispensaClient() {
             ease: "none",
             scrollTrigger: {
               trigger: monoParallaxRef.current.parentElement,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: true,
+            },
+          }
+        );
+      }
+
+      if (outroParallaxRef.current) {
+        gsap.fromTo(
+          outroParallaxRef.current,
+          { y: -64 },
+          {
+            y: 64,
+            ease: "none",
+            scrollTrigger: {
+              trigger: outroParallaxRef.current.parentElement,
               start: "top bottom",
               end: "bottom top",
               scrub: true,
@@ -578,14 +596,42 @@ export default function DispensaClient() {
         </div>
       </section>
 
-      {/* Part 18: Outro spacer */}
+      {/* Part 18: Full-bleed Pantry Outro Photo (1512×851px) */}
       <section
         className="page-outro"
         style={{
           marginTop: "clamp(6rem, calc(6.25rem * 2), 999999px)",
-          height: "120px",
+          aspectRatio: "1512 / 851",
+          maxHeight: "900px",
+          overflow: "hidden",
+          position: "relative",
+          width: "100%",
         }}
-      />
+      >
+        <div
+          ref={outroParallaxRef}
+          style={{
+            position: "absolute",
+            top: "-10%",
+            bottom: "-10%",
+            left: 0,
+            right: 0,
+          }}
+        >
+          <img
+            src="/assets/en-dispensa-9/01-dispensa-outro.jpg"
+            alt="Agrumea Farm pantry jars — Sinfonia Barocca, Pere e Cannella, and Marmellata di Arance"
+            width={1512}
+            height={851}
+            style={{
+              display: "block",
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+            }}
+          />
+        </div>
+      </section>
 
       {/* Part 4: Footer */}
       <SiteFooter />

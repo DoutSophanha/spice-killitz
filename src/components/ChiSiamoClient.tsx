@@ -23,6 +23,7 @@ export default function ChiSiamoClient() {
   const eggplantRef = useRef<HTMLDivElement>(null);
   const blackberryRef = useRef<HTMLDivElement>(null);
   const tomatoRef = useRef<HTMLDivElement>(null);
+  const pauseQuoteRef = useRef<HTMLParagraphElement>(null);
   const visionFgRef = useRef<HTMLDivElement>(null);
   const closingParallaxRef = useRef<HTMLDivElement>(null);
 
@@ -75,6 +76,14 @@ export default function ChiSiamoClient() {
             { x: -416, y: 161, scale: 1.67 },
             { x: 0, y: 0, scale: 1, ease: "none" },
             0
+          );
+        }
+        if (pauseQuoteRef.current) {
+          tl.fromTo(
+            pauseQuoteRef.current,
+            { opacity: 0, y: 24, scale: 0.96 },
+            { opacity: 1, y: 0, scale: 1, duration: 0.65, ease: "power2.out" },
+            0.25
           );
         }
       }
@@ -146,6 +155,9 @@ export default function ChiSiamoClient() {
       {/* Part 29: Scroll-pinned Fruit Pause */}
       <section ref={pauseSectionRef} className="about-pause">
         <div ref={pauseStageRef} className="about-pause__stage">
+          <p ref={pauseQuoteRef} className="about-pause__quote">
+            {"IT’S NOT JUST A BRAND,\nBUT A PROMISE THAT HAS BEEN KEPT\nOVER TIME."}
+          </p>
           <div ref={pearRef} className="about-pause__fruit about-pause__pear">
             <PearSvg className="about-pause__svg about-pause__svg--pear" />
           </div>
@@ -325,6 +337,24 @@ export default function ChiSiamoClient() {
           height: 100vh;
           position: relative;
           width: 100%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+        .about-pause__quote {
+          color: var(--c2);
+          font-family: var(--f2);
+          font-size: clamp(1.4rem, 2.35vw, 2.55rem);
+          font-weight: 400;
+          line-height: 1.15;
+          margin: 0;
+          max-width: min(860px, 72vw);
+          padding: 0 24px;
+          position: relative;
+          text-align: center;
+          text-transform: uppercase;
+          white-space: pre-line;
+          z-index: 1;
         }
         .about-pause__fruit {
           position: absolute;

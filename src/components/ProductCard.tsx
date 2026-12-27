@@ -26,7 +26,9 @@ export default function ProductCard({ product, className = "" }: ProductCardProp
     >
       <div
         className="product-card__bg"
-        style={{ backgroundColor: product.hoverBg }}
+        style={{
+          background: `radial-gradient(circle at 50% 48%, ${product.hoverBg} 0%, ${product.hoverBg} 68%, rgba(255, 255, 255, 0.28) 100%)`,
+        }}
       />
       <figure className="product-card__figure">
         <img

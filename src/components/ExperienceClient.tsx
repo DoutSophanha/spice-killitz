@@ -52,6 +52,7 @@ export default function ExperienceClient() {
   const cardsSectionRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLElement | null)[]>([]);
+  const scrimRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   useEffect(() => {
     const prefersReduced =
@@ -123,6 +124,11 @@ export default function ExperienceClient() {
             },
             0
           )
+            .to(
+              scrimRefs.current[0],
+              { opacity: 0.24, duration: 1, ease: "none" },
+              0
+            )
             .to(cards[1], { yPercent: 0, duration: 1, ease: "none" }, 0)
             .to(
               cards[1],
@@ -134,6 +140,11 @@ export default function ExperienceClient() {
                 duration: 1,
                 ease: "none",
               },
+              1
+            )
+            .to(
+              scrimRefs.current[1],
+              { opacity: 0.24, duration: 1, ease: "none" },
               1
             )
             .to(cards[2], { yPercent: 0, duration: 1, ease: "none" }, 1);
@@ -235,8 +246,19 @@ export default function ExperienceClient() {
                       alt={card.alt}
                       width={413}
                       height={791}
+                      onError={(e) => {
+                        e.currentTarget.src =
+                          "/assets/shared-5/03-gjcs5efipn-hxgmj-piantaagrumi-re.webp";
+                      }}
                     />
                   </div>
+                  <div
+                    ref={(el) => {
+                      scrimRefs.current[idx] = el;
+                    }}
+                    className="exp-card__scrim"
+                    aria-hidden="true"
+                  />
                   <div className="exp-card__body">
                     <p className="exp-card__num">{card.num}</p>
                     <div className="exp-card__head">
@@ -322,11 +344,21 @@ export default function ExperienceClient() {
           display: flex;
           gap: clamp(30px, 3.9vw, 60px);
           height: 100%;
+          overflow: hidden;
           padding: 30px;
           position: absolute;
           transform-style: preserve-3d;
           width: 100%;
           box-shadow: 0 24px 60px rgba(0, 0, 0, 0.08);
+        }
+        .exp-card__scrim {
+          background-color: #000;
+          border-radius: var(--r4);
+          inset: 0;
+          opacity: 0;
+          pointer-events: none;
+          position: absolute;
+          z-index: 4;
         }
         .exp-card__media {
           border-radius: var(--r4);

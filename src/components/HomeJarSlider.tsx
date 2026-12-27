@@ -6,23 +6,17 @@ import { PRODUCTS } from "@/data/products";
 
 const HOME_JARS = PRODUCTS.map((p, i) => ({
   ...p,
-  homeImg: [
-    "/assets/en-4/01-smeraldo-pistachio-pesto.webp",
-    "/assets/en-4/02-sliced-orange-marmalade.webp",
-    "/assets/en-4/03-agrumea-farm-sicilian-caponata.webp",
-    "/assets/en-4/04-agrumea-farm-iblean-red-pesto.webp",
-    "/assets/en-4/05-extra-strawberry-and-goji-berry-.webp",
-    "/assets/en-4/06-agrumea-farm-crema-splamabile-al.webp",
-    "/assets/en-4/07-gelsi-neri.webp",
-    "/assets/en-4/08-agrumea-farm-sweet-and-sour-onio.webp",
-    "/assets/en-4/09-mennullata-almond-spread.webp",
-    "/assets/en-4/10-extra-pear-and-cinnamon-jam.webp",
-  ][i],
   tiltDir: [0, 1, -1, 0, 1, -1, 0, 1, -1, 0][i],
+  yRest: [-19.85, 16.1, -8.99, 21.35, -17.98, 10.86, -14.23, 19.85, -19.85, 16.1][i],
 }));
 
 export default function HomeJarSlider() {
-  const [scrollPos, setScrollPos] = useState(2); // Center on index 2 (Caponata) matching capture
+  const [scrollPos, setScrollPos] = useState(2); // Center on index 2 (Sinfonia Barocca Caponata) matching capture
+  const [vw, setVw] = useState(1512);
+  const [mounted, setMounted] = useState(false);
+  const [hoveredSlug, setHoveredSlug] = useState<string | null>(null);
+  const [idleAngle, setIdleAngle] = useState(0);
+
   const stateRef = useRef({
     target: 2,
     current: 2,
@@ -30,23 +24,44 @@ export default function HomeJarSlider() {
     startX: 0,
     startTarget: 2,
     moved: false,
+    idleAngle: 0,
   });
-  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    const updateVw = () => setVw(window.innerWidth);
+    updateVw();
+    window.addEventListener("resize", updateVw);
     const t = setTimeout(() => setMounted(true), 120);
-    return () => clearTimeout(t);
+    return () => {
+      clearTimeout(t);
+      window.removeEventListener("resize", updateVw);
+    };
   }, []);
 
   useEffect(() => {
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
     let raf = 0;
-    const loop = () => {
+    let lastTime = performance.now();
+
+    const loop = (now: number) => {
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+
       const s = stateRef.current;
       const diff = s.target - s.current;
-      if (Math.abs(diff) > 0.0005) {
+      if (Math.abs(diff) > 0.0004) {
         s.current += diff * 0.085;
         setScrollPos(s.current);
       }
+
+      if (!prefersReduced) {
+        s.idleAngle += dt * 4.5;
+        setIdleAngle(s.idleAngle);
+      }
+
       raf = requestAnimationFrame(loop);
     };
     raf = requestAnimationFrame(loop);
@@ -86,7 +101,7 @@ export default function HomeJarSlider() {
     if (!stateRef.current.dragging) return;
     const dx = e.clientX - stateRef.current.startX;
     if (Math.abs(dx) > 6) stateRef.current.moved = true;
-    stateRef.current.target = stateRef.current.startTarget - dx * 0.0035;
+    stateRef.current.target = stateRef.current.startTarget - dx * 0.0032;
   };
 
   const onPointerUp = () => {
@@ -94,9 +109,9 @@ export default function HomeJarSlider() {
   };
 
   const count = HOME_JARS.length;
-  const vw = typeof window !== "undefined" ? window.innerWidth : 1512;
-  const spacing = vw <= 480 ? 250 : 420;
-  const circleRotation = -scrollPos * 18;
+  const isMobile = vw <= 480;
+  const spacing = isMobile ? 250 : Math.max(330, vw * 0.295);
+  const circleRotation = -scrollPos * 18 - idleAngle;
 
   return (
     <section className="jar-slider">
@@ -108,7 +123,8 @@ export default function HomeJarSlider() {
           transform: mounted
             ? "translate(-50%, 0px)"
             : "translate(-50%, 24px)",
-          transition: "opacity 1.1s cubic-bezier(0.19, 1, 0.22, 1), transform 1.1s cubic-bezier(0.19, 1, 0.22, 1)",
+          transition:
+            "opacity 1.1s cubic-bezier(0.19, 1, 0.22, 1), transform 1.1s cubic-bezier(0.19, 1, 0.22, 1)",
         }}
       >
         <img
@@ -134,7 +150,7 @@ export default function HomeJarSlider() {
         </div>
       </div>
 
-      {/* Part 10: Interactive Jar Track */}
+      {/* Part 10: Interactive Jar Track with full 3D-curved packaging labels */}
       <div
         className="jar-slider__wrapper"
         data-jar-slider-wrap=""
@@ -146,17 +162,23 @@ export default function HomeJarSlider() {
         <div className="jar-slider__tilt">
           <div className="jar-slider__track" data-jar-slider-track="">
             {HOME_JARS.map((jar, idx) => {
-              let rel = ((idx - scrollPos) % count + count) % count;
+              let rel = (((idx - scrollPos) % count) + count) % count;
               if (rel > count / 2) rel -= count;
 
               const absRel = Math.abs(rel);
+              const isHovered = hoveredSlug === jar.slug;
               const x = vw / 2 - 116.456 + rel * spacing;
-              const yWave = Math.sin(idx * 2.1) * 19;
-              const scale = Math.max(0.495, 1.323 - absRel * 0.28);
-              const blur = Math.min(4, Math.max(0, (absRel - 0.1) * 1.45));
-              const brightness = Math.max(0.7, 1.1 - absRel * 0.14);
+              const yWave = jar.yRest;
+              const baseScale = Math.max(0.495, 1.323 - absRel * 0.27);
+              const scale = isHovered ? baseScale * 1.045 : baseScale;
+              const blur = isHovered
+                ? Math.max(0, Math.min(4, (absRel - 0.1) * 1.4) * 0.35)
+                : Math.min(4, Math.max(0, (absRel - 0.08) * 1.4));
+              const brightness = isHovered
+                ? Math.min(1.12, Math.max(0.85, 1.1 - absRel * 0.1) + 0.04)
+                : Math.max(0.7, 1.1 - absRel * 0.13);
               const rot = jar.tiltDir * 15.59;
-              const zIndex = Math.round(100 - absRel * 10);
+              const zIndex = isHovered ? 120 : Math.round(100 - absRel * 10);
 
               return (
                 <Link
@@ -166,6 +188,8 @@ export default function HomeJarSlider() {
                   aria-label={jar.alt}
                   data-jar-slider-item=""
                   draggable={false}
+                  onMouseEnter={() => setHoveredSlug(jar.slug)}
+                  onMouseLeave={() => setHoveredSlug(null)}
                   onClick={(e) => {
                     if (stateRef.current.moved) {
                       e.preventDefault();
@@ -173,12 +197,15 @@ export default function HomeJarSlider() {
                   }}
                   style={{
                     transform: `translate3d(${x}px, ${yWave}px, 0px) rotate(${rot}deg) scale(${scale})`,
-                    filter: `brightness(${brightness}) blur(${blur.toFixed(2)}px)`,
+                    filter: `brightness(${brightness.toFixed(3)}) blur(${blur.toFixed(2)}px)`,
                     zIndex,
                     opacity: mounted ? 1 : 0,
-                    transition: mounted ? "none" : "opacity 0.9s ease",
+                    transition: mounted
+                      ? "opacity 0.9s ease"
+                      : "opacity 0.9s ease",
                   }}
                 >
+                  {/* Base glass jar photograph */}
                   <img
                     className="jar-slider__item-img"
                     src={jar.homeImg}
@@ -186,6 +213,21 @@ export default function HomeJarSlider() {
                     width={355}
                     height={523}
                     draggable={false}
+                  />
+                  {/* Exact 3D-wrapped cylindrical Agrumea Farm packaging label */}
+                  <img
+                    className="jar-slider__item-label"
+                    src={jar.homeLabelImg}
+                    alt=""
+                    aria-hidden="true"
+                    width={355}
+                    height={523}
+                    draggable={false}
+                  />
+                  {/* Subtle cylindrical glass sheen for realistic lighting depth */}
+                  <span
+                    className="jar-slider__item-sheen"
+                    aria-hidden="true"
                   />
                 </Link>
               );

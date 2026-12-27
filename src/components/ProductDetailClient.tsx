@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -24,6 +24,7 @@ export default function ProductDetailClient({
   const titleWrapRef = useRef<HTMLDivElement>(null);
   const metaBarRef = useRef<HTMLDivElement>(null);
   const jarRef = useRef<HTMLDivElement>(null);
+  const [sheenX, setSheenX] = useState(28);
 
   useEffect(() => {
     const prefersReduced =
@@ -38,11 +39,12 @@ export default function ProductDetailClient({
       if (jarRef.current) {
         gsap.fromTo(
           jarRef.current,
-          { y: 0, rotation: 0, scale: 1.25 },
+          { xPercent: -50, y: 0, rotation: 0, scale: 1.25 },
           {
+            xPercent: -50,
             y: -178.56,
             rotation: 20,
-            scale: 1.05,
+            scale: 1,
             ease: "none",
             scrollTrigger: {
               trigger: hero,
@@ -59,7 +61,7 @@ export default function ProductDetailClient({
           titleWrapRef.current,
           { y: 0 },
           {
-            y: 260,
+            y: 364.21,
             ease: "none",
             scrollTrigger: {
               trigger: hero,
@@ -76,7 +78,7 @@ export default function ProductDetailClient({
           metaBarRef.current,
           { y: 0 },
           {
-            y: 220,
+            y: 328.44,
             ease: "none",
             scrollTrigger: {
               trigger: hero,
@@ -92,12 +94,23 @@ export default function ProductDetailClient({
     return () => ctx.revert();
   }, []);
 
+  const handleHeroPointerMove = (e: React.PointerEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    if (!rect.width) return;
+    const ratio = (e.clientX - rect.left) / rect.width;
+    setSheenX(18 + ratio * 34);
+  };
+
   return (
     <div className="product-detail">
       {/* Product Hero */}
-      <section ref={heroRef} className="product-hero">
+      <section
+        ref={heroRef}
+        className="product-hero"
+        onPointerMove={handleHeroPointerMove}
+      >
         <div className="product-hero__stage">
-          <div ref={titleWrapRef}>
+          <div ref={titleWrapRef} className="product-hero__title-wrap">
             <SplitHeading
               as="h1"
               lines={product.heroLines}
@@ -132,12 +145,30 @@ export default function ProductDetailClient({
           </div>
 
           <div ref={jarRef} className="product-hero__jar">
+            {/* Base glass jar photograph (995×1600) */}
             <img
               className="product-hero__jar-img"
               src={product.jarImg}
               alt={product.alt}
               width={475}
               height={764}
+            />
+            {/* Exact 3D-wrapped cylindrical Agrumea Farm packaging label (760×1222) */}
+            <img
+              className="product-hero__jar-label"
+              src={product.jarLabelImg}
+              alt=""
+              aria-hidden="true"
+              width={475}
+              height={764}
+            />
+            {/* Subtle interactive cylindrical glass highlight */}
+            <span
+              className="product-hero__jar-sheen"
+              aria-hidden="true"
+              style={{
+                background: `linear-gradient(90deg, rgba(255,255,255,0) ${Math.max(0, sheenX - 18)}%, rgba(255,255,255,0.16) ${sheenX}%, rgba(255,255,255,0) ${Math.min(100, sheenX + 18)}%)`,
+              }}
             />
           </div>
         </div>
