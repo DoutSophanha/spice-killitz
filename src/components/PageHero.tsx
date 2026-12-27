@@ -35,7 +35,9 @@ export default function PageHero({
     const img = imgRef.current;
     if (!media || !parallax || !img) return;
 
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia();
+
+    mm.add("all", () => {
       gsap.fromTo(
         img,
         { scale: 1.18 },
@@ -45,7 +47,9 @@ export default function PageHero({
           ease: "power4.out",
         }
       );
+    });
 
+    mm.add("(min-width: 769px)", () => {
       gsap.fromTo(
         media,
         { clipPath: "inset(0px 40px round 15px)" },
@@ -75,9 +79,41 @@ export default function PageHero({
           },
         }
       );
-    }, media);
+    });
 
-    return () => ctx.revert();
+    mm.add("(max-width: 768px)", () => {
+      gsap.fromTo(
+        media,
+        { clipPath: "inset(0px 16px round 12px)" },
+        {
+          clipPath: "inset(0px 0px round 0px)",
+          ease: "none",
+          scrollTrigger: {
+            trigger: media,
+            start: "top 85%",
+            end: "top 20%",
+            scrub: true,
+          },
+        }
+      );
+
+      gsap.fromTo(
+        parallax,
+        { y: -48 },
+        {
+          y: 48,
+          ease: "none",
+          scrollTrigger: {
+            trigger: media,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: true,
+          },
+        }
+      );
+    });
+
+    return () => mm.revert();
   }, []);
 
   return (

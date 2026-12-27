@@ -35,7 +35,9 @@ export default function ProductDetailClient({
     const hero = heroRef.current;
     if (!hero) return;
 
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia();
+
+    mm.add("(min-width: 1025px)", () => {
       if (jarRef.current) {
         gsap.fromTo(
           jarRef.current,
@@ -89,9 +91,65 @@ export default function ProductDetailClient({
           }
         );
       }
-    }, hero);
+    });
 
-    return () => ctx.revert();
+    mm.add("(max-width: 1024px)", () => {
+      if (jarRef.current) {
+        gsap.fromTo(
+          jarRef.current,
+          { xPercent: -50, y: 0, rotation: 0, scale: 1.08 },
+          {
+            xPercent: -50,
+            y: -90,
+            rotation: 12,
+            scale: 0.94,
+            ease: "none",
+            scrollTrigger: {
+              trigger: hero,
+              start: "top top",
+              end: "bottom top",
+              scrub: true,
+            },
+          }
+        );
+      }
+
+      if (titleWrapRef.current) {
+        gsap.fromTo(
+          titleWrapRef.current,
+          { y: 0 },
+          {
+            y: 120,
+            ease: "none",
+            scrollTrigger: {
+              trigger: hero,
+              start: "top top",
+              end: "bottom top",
+              scrub: true,
+            },
+          }
+        );
+      }
+
+      if (metaBarRef.current) {
+        gsap.fromTo(
+          metaBarRef.current,
+          { y: 0 },
+          {
+            y: 96,
+            ease: "none",
+            scrollTrigger: {
+              trigger: hero,
+              start: "top top",
+              end: "bottom top",
+              scrub: true,
+            },
+          }
+        );
+      }
+    });
+
+    return () => mm.revert();
   }, []);
 
   const handleHeroPointerMove = (e: React.PointerEvent<HTMLElement>) => {

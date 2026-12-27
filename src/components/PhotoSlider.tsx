@@ -17,7 +17,9 @@ export default function PhotoSlider() {
   const [vw, setVw] = useState(1512);
   const dragState = useRef({
     dragging: false,
+    lockedHorizontal: false,
     startX: 0,
+    startY: 0,
     startOffset: 0,
     target: 0,
     current: 0,
@@ -48,20 +50,39 @@ export default function PhotoSlider() {
   const handlePointerDown = (e: React.PointerEvent) => {
     const ds = dragState.current;
     ds.dragging = true;
+    ds.lockedHorizontal = false;
     ds.startX = e.clientX;
+    ds.startY = e.clientY;
     ds.startOffset = ds.target;
-    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
   };
 
   const handlePointerMove = (e: React.PointerEvent) => {
     const ds = dragState.current;
     if (!ds.dragging) return;
     const dx = e.clientX - ds.startX;
-    ds.target = ds.startOffset + dx;
+    const dy = e.clientY - ds.startY;
+    if (!ds.lockedHorizontal) {
+      if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 8) {
+        ds.dragging = false;
+        return;
+      }
+      if (Math.abs(dx) > 6) {
+        ds.lockedHorizontal = true;
+        try {
+          (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+        } catch {
+          // ignore
+        }
+      }
+    }
+    if (ds.lockedHorizontal) {
+      ds.target = ds.startOffset + dx;
+    }
   };
 
   const handlePointerUp = () => {
     dragState.current.dragging = false;
+    dragState.current.lockedHorizontal = false;
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -75,8 +96,8 @@ export default function PhotoSlider() {
     }
   };
 
-  const slideW = vw <= 480 ? vw * 0.82 : vw * 0.61;
-  const gap = 40;
+  const slideW = vw <= 480 ? vw * 0.84 : vw <= 768 ? vw * 0.78 : vw * 0.61;
+  const gap = vw <= 480 ? 16 : vw <= 768 ? 24 : 40;
   const step = slideW + gap;
   const total = step * SLIDE_IMAGES.length;
   const centerOffset = (vw - slideW) / 2;

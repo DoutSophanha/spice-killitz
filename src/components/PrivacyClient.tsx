@@ -18,15 +18,7 @@ export default function PrivacyClient() {
 
   return (
     <>
-      <div
-        className="legal"
-        style={{
-          padding: "192px clamp(20px, 4vw, 40px) 140px",
-          width: "100%",
-          display: "flex",
-          justifyContent: "center",
-        }}
-      >
+      <div className="legal">
         <div className="legal__inner" style={{ width: "100%", maxWidth: "736px" }}>
           {/* Part 36 */}
           <h1
@@ -372,6 +364,12 @@ export default function PrivacyClient() {
       <SiteFooter />
 
       <style jsx global>{`
+        .legal {
+          padding: clamp(132px, 13vw, 192px) clamp(20px, 4vw, 40px) clamp(80px, 9vw, 140px);
+          width: 100%;
+          display: flex;
+          justify-content: center;
+        }
         .legal__h2 {
           font-family: var(--f2);
           font-size: clamp(1.125rem, calc(1.085rem + 0.165vw), 1.25rem);

@@ -297,9 +297,10 @@ export default function DispensaClient() {
                 className="dispensa-creme-cards"
                 style={{
                   display: "grid",
-                  gridTemplateColumns: "repeat(2, minmax(0, 351.63px))",
+                  gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
                   gap: "15px",
-                  justifyContent: "flex-start",
+                  maxWidth: "718px",
+                  width: "100%",
                 }}
               >
                 {creme.map((product) => (
@@ -656,11 +657,22 @@ export default function DispensaClient() {
         @media (max-width: 1024px) {
           .dispensa-split {
             grid-template-columns: 1fr !important;
-            row-gap: 48px !important;
+            row-gap: 40px !important;
+            margin-top: 56px !important;
           }
           .dispensa-split__media,
           .dispensa-split__text {
             grid-column: 1 / -1 !important;
+          }
+          .dispensa-split__text {
+            gap: 36px !important;
+            text-align: center;
+          }
+          .dispensa-split__text .product-meta__weights {
+            justify-content: center;
+          }
+          .dispensa-creme-cards {
+            max-width: none !important;
           }
           .dispensa-cards-row {
             grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
@@ -670,10 +682,18 @@ export default function DispensaClient() {
           .dispensa-cards-row,
           .dispensa-creme-cards {
             grid-template-columns: 1fr !important;
+            padding: 0 20px !important;
+          }
+          .salati-hero-heading {
+            top: 4%;
+          }
+          .page-outro {
+            min-height: 240px;
           }
           .spec-table-row {
             font-size: 0.875rem !important;
             padding: 12px 0 !important;
+            grid-template-columns: 1.4fr 1fr auto !important;
           }
         }
       `}</style>

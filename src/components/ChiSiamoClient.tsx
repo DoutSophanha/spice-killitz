@@ -31,11 +31,12 @@ export default function ChiSiamoClient() {
     const prefersReduced =
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const isMobile = typeof window !== "undefined" && window.innerWidth <= 480;
     if (prefersReduced) return;
 
-    const ctx = gsap.context(() => {
-      if (!isMobile && pauseSectionRef.current && pauseStageRef.current) {
+    const mm = gsap.matchMedia();
+
+    mm.add("(min-width: 481px)", () => {
+      if (pauseSectionRef.current && pauseStageRef.current) {
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: pauseSectionRef.current,
@@ -87,7 +88,9 @@ export default function ChiSiamoClient() {
           );
         }
       }
+    });
 
+    mm.add("all", () => {
       if (visionFgRef.current) {
         gsap.fromTo(
           visionFgRef.current,
@@ -123,7 +126,7 @@ export default function ChiSiamoClient() {
       }
     });
 
-    return () => ctx.revert();
+    return () => mm.revert();
   }, []);
 
   return (
@@ -448,33 +451,39 @@ export default function ChiSiamoClient() {
             min-height: auto;
           }
           .about-pause__stage {
-            height: 70vh;
-            margin: 60px 0;
+            height: 68vh;
+            min-height: 440px;
+            margin: 48px 0;
+          }
+          .about-pause__quote {
+            font-size: clamp(1.2rem, 5vw, 1.65rem);
+            max-width: 82vw;
+            opacity: 1 !important;
           }
           .about-pause__tomato {
-            left: calc(82% - 23vw);
-            top: calc(24% - 15vw);
-            width: 38vw;
+            left: calc(82% - 20vw);
+            top: 4%;
+            width: 34vw;
           }
           .about-pause__pear {
-            left: calc(18% - 10vw);
-            top: calc(20% - 10vw);
-            width: 34vw;
+            left: 4%;
+            top: 2%;
+            width: 30vw;
           }
           .about-pause__blackberry {
-            left: calc(76% - 17vw);
-            top: calc(72% - 12vw);
-            width: 34vw;
+            left: 64%;
+            top: 66%;
+            width: 30vw;
           }
           .about-pause__eggplant {
-            left: calc(14% - 12vw);
-            top: calc(70% - 14vw);
-            width: 40vw;
+            left: 2%;
+            top: 62%;
+            width: 36vw;
           }
           .vision__caption {
-            font-size: clamp(1rem, 3.6vw, 1.25rem);
-            left: 32%;
-            max-width: 52%;
+            font-size: clamp(0.95rem, 3.6vw, 1.2rem);
+            left: 34%;
+            max-width: 56%;
             top: 28%;
           }
           .vision__heading {

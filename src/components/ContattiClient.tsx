@@ -273,12 +273,24 @@ export default function ContattiClient() {
           text-decoration: none;
         }
         @media (max-width: 1024px) {
+          .contatti {
+            display: flex;
+            flex-direction: column-reverse;
+          }
           .contatti__stage {
-            display: none;
+            position: relative;
+            left: 50%;
+            width: 633px;
+            height: 440px;
+            min-height: 360px;
+            transform: translateX(-50%) scale(0.75);
+            transform-origin: 50% 0%;
+            margin-bottom: -100px;
           }
           .contatti__content {
             grid-column: 1 / -1;
-            padding-top: 160px;
+            padding: 150px 0 32px 0;
+            row-gap: 44px;
           }
           .contatti__subtitle,
           .contatti__cta {
@@ -286,14 +298,24 @@ export default function ContattiClient() {
           }
         }
         @media (max-width: 480px) {
+          .contatti__stage {
+            height: 360px;
+            min-height: 280px;
+            transform: translateX(-50%) scale(0.56);
+            margin-bottom: -140px;
+          }
           .contatti__content {
             grid-template-columns: 1fr;
-            row-gap: 40px;
-            padding-bottom: 100px;
+            row-gap: 36px;
+            padding: 132px 0 24px 0;
             text-align: center;
+          }
+          .contatti__title {
+            font-size: clamp(2.8rem, 12vw, 4rem);
           }
           .contatti__info-grid {
             grid-template-columns: 1fr;
+            row-gap: 28px;
           }
           .contatti__info-col {
             align-items: center;

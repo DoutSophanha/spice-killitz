@@ -10,13 +10,34 @@ export const metadata: Metadata = {
 };
 
 const CITRUS_ROWS = [
-  { product: "Navel Oranges for Fresh Consumption", availability: "November 20 — January 15" },
-  { product: "Navel Oranges for Juicing", availability: "November 20 — January 15" },
-  { product: "Moro Oranges for Fresh Consumption", availability: "January 15 — February 28" },
-  { product: "Moro Oranges for Juicing", availability: "January 15 — February 28" },
-  { product: "Siracusa Femminello Lemon for Fresh Consumption", availability: "November 15 — April 15" },
-  { product: "Late Ciaculli Mandarin for Fresh Consumption", availability: "January 15 — February 28" },
-  { product: "Pomegranate var. Wonderful and var. Dente di Cavallo", availability: "October 01 — November 31" },
+  {
+    product: "Navel Oranges for Fresh Consumption",
+    availability: "November 20 — January 15",
+  },
+  {
+    product: "Navel Oranges for Juicing",
+    availability: "November 20 — January 15",
+  },
+  {
+    product: "Moro Oranges for Fresh Consumption",
+    availability: "January 15 — February 28",
+  },
+  {
+    product: "Moro Oranges for Juicing",
+    availability: "January 15 — February 28",
+  },
+  {
+    product: "Siracusa Femminello Lemon for Fresh Consumption",
+    availability: "November 15 — April 15",
+  },
+  {
+    product: "Late Ciaculli Mandarin for Fresh Consumption",
+    availability: "January 15 — February 28",
+  },
+  {
+    product: "Pomegranate var. Wonderful and var. Dente di Cavallo",
+    availability: "October 01 — November 31",
+  },
 ];
 
 const NUTS_ROWS = [
@@ -48,36 +69,15 @@ export default function ProduzionePage() {
       </PageIntro>
 
       {/* Part 21: Citrus Fruits (#agrumi) */}
-      <section
-        id="agrumi"
-        style={{
-          paddingTop: "clamp(6rem, calc(6.25rem * 2), 999999px)",
-          width: "100%",
-        }}
-      >
-        <div
-          style={{
-            padding: "0 clamp(30px, 2vw, 40px)",
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-          }}
-        >
+      <section id="agrumi" className="produzione-section">
+        <div className="produzione-section__inner">
           <SplitHeading
             as="h2"
             lines={["Citrus Fruits"]}
             className="other-products__heading"
           />
 
-          <p
-            style={{
-              fontSize: "clamp(1.125rem, calc(1.085rem + 0.165vw), 1.25rem)",
-              lineHeight: 1.3,
-              margin: "60px 0 0 0",
-              maxWidth: "714.8px",
-              textAlign: "center",
-            }}
-          >
+          <p className="produzione-section__copy">
             Fragrant and juicy, our Sicilian citrus fruits are the heart of
             Agrumea Farm. We cultivate: blonde oranges, red oranges of the Moro
             variety and lemons of the Femminello Siracusano variety. Each fruit
@@ -88,36 +88,10 @@ export default function ProduzionePage() {
             nothing else, only time and care.
           </p>
 
-          <h3
-            style={{
-              fontSize: "clamp(1.125rem, calc(1.085rem + 0.165vw), 1.25rem)",
-              fontWeight: 600,
-              lineHeight: 1.3,
-              margin: "100px 0 0 0",
-              textAlign: "center",
-              textTransform: "uppercase",
-            }}
-          >
-            Crates / Box da: 10Kg
-          </h3>
+          <h3 className="produzione-section__subhead">Crates / Box da: 10Kg</h3>
 
-          <div
-            style={{
-              marginTop: "100px",
-              maxWidth: "1200px",
-              width: "100%",
-            }}
-          >
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "1fr 27%",
-                columnGap: "clamp(12px, 1.45vw, 30px)",
-                alignItems: "center",
-                borderBottom: "1px solid var(--c1)",
-                padding: "16px 0",
-              }}
-            >
+          <div className="produzione-table">
+            <div className="produzione-table__row produzione-table__row--head produzione-table__row--citrus">
               <span className="product-meta__label">Product</span>
               <span className="product-meta__label">Availability</span>
             </div>
@@ -125,16 +99,7 @@ export default function ProduzionePage() {
             {CITRUS_ROWS.map((row) => (
               <div
                 key={row.product}
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: "1fr 27%",
-                  columnGap: "clamp(12px, 1.45vw, 30px)",
-                  alignItems: "center",
-                  borderBottom: "1px solid var(--c9)",
-                  padding: "16px 0",
-                  fontSize: "clamp(0.875rem, calc(1.085rem + 0.165vw), 1.25rem)",
-                  lineHeight: 1.3,
-                }}
+                className="produzione-table__row produzione-table__row--citrus"
               >
                 <span>{row.product}</span>
                 <span>{row.availability}</span>
@@ -150,35 +115,16 @@ export default function ProduzionePage() {
       {/* Part 22: Pistachios & Almonds (#pistacchi) */}
       <section
         id="pistacchi"
-        style={{
-          paddingTop: "clamp(6rem, calc(6.25rem * 2), 999999px)",
-          marginBottom: "clamp(6rem, calc(6.25rem * 2), 999999px)",
-          width: "100%",
-        }}
+        className="produzione-section produzione-section--nuts"
       >
-        <div
-          style={{
-            padding: "0 clamp(30px, 2vw, 40px)",
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-          }}
-        >
+        <div className="produzione-section__inner">
           <SplitHeading
             as="h2"
             lines={["Pistachios & Almonds"]}
             className="other-products__heading"
           />
 
-          <p
-            style={{
-              fontSize: "clamp(1.125rem, calc(1.085rem + 0.165vw), 1.25rem)",
-              lineHeight: 1.3,
-              margin: "60px 0 0 0",
-              maxWidth: "714.8px",
-              textAlign: "center",
-            }}
-          >
+          <p className="produzione-section__copy">
             Our dried fruits consist of almonds and pistachios. Among our
             almonds, we offer the Tuono variety: sweet, fragrant and versatile,
             telling the story of authentic Sicily. Our Sicilian pistachio, grown
@@ -186,36 +132,12 @@ export default function ProduzionePage() {
             natural rhythms of the plant
           </p>
 
-          <h3
-            style={{
-              fontSize: "clamp(1.125rem, calc(1.085rem + 0.165vw), 1.25rem)",
-              fontWeight: 600,
-              lineHeight: 1.3,
-              margin: "100px 0 0 0",
-              textAlign: "center",
-              textTransform: "uppercase",
-            }}
-          >
+          <h3 className="produzione-section__subhead">
             VACUUM-PACKED / AVAILABLE ALL YEAR ROUND
           </h3>
 
-          <div
-            style={{
-              marginTop: "100px",
-              maxWidth: "1200px",
-              width: "100%",
-            }}
-          >
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "1.3fr 1fr 0.25fr",
-                columnGap: "clamp(12px, 1.45vw, 30px)",
-                alignItems: "center",
-                borderBottom: "1px solid var(--c1)",
-                padding: "16px 0",
-              }}
-            >
+          <div className="produzione-table">
+            <div className="produzione-table__row produzione-table__row--head produzione-table__row--nuts">
               <span className="product-meta__label">Product</span>
               <span className="product-meta__label">Weight</span>
               <span className="product-meta__label">Pcs x Ctn</span>
@@ -224,16 +146,7 @@ export default function ProduzionePage() {
             {NUTS_ROWS.map((row, idx) => (
               <div
                 key={idx}
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: "1.3fr 1fr 0.25fr",
-                  columnGap: "clamp(12px, 1.45vw, 30px)",
-                  alignItems: "center",
-                  borderBottom: "1px solid var(--c9)",
-                  padding: "16px 0",
-                  fontSize: "clamp(0.875rem, calc(1.085rem + 0.165vw), 1.25rem)",
-                  lineHeight: 1.3,
-                }}
+                className="produzione-table__row produzione-table__row--nuts"
               >
                 <span>{row.product}</span>
                 <span>{row.weight}</span>
@@ -245,7 +158,7 @@ export default function ProduzionePage() {
       </section>
 
       {/* Part 5: Second Photo Slider */}
-      <div style={{ marginBottom: "clamp(6rem, calc(6.25rem * 2), 999999px)" }}>
+      <div style={{ marginBottom: "clamp(4rem, calc(6.25rem * 2), 999999px)" }}>
         <PhotoSlider />
       </div>
 

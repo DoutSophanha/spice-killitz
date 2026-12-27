@@ -58,10 +58,11 @@ export default function ExperienceClient() {
     const prefersReduced =
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const isMobile = typeof window !== "undefined" && window.innerWidth <= 480;
     if (prefersReduced) return;
 
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia();
+
+    mm.add("(min-width: 1025px)", () => {
       if (leftLabelRef.current) {
         gsap.fromTo(
           leftLabelRef.current,
@@ -95,8 +96,10 @@ export default function ExperienceClient() {
           }
         );
       }
+    });
 
-      if (!isMobile && cardsSectionRef.current && stageRef.current) {
+    mm.add("(min-width: 769px)", () => {
+      if (cardsSectionRef.current && stageRef.current) {
         const cards = cardRefs.current.filter((c): c is HTMLElement => Boolean(c));
         if (cards.length === 3) {
           gsap.set(cards[1], { yPercent: 108 });
@@ -152,7 +155,7 @@ export default function ExperienceClient() {
       }
     });
 
-    return () => ctx.revert();
+    return () => mm.revert();
   }, []);
 
   return (
@@ -438,12 +441,14 @@ export default function ExperienceClient() {
             font-size: clamp(2.5rem, 1rem + 4vw, 4rem);
           }
         }
-        @media (max-width: 480px) {
+        @media (max-width: 768px) {
           .exp-proposals__title {
             max-width: 100%;
+            font-size: clamp(2.5rem, 10vw, 4rem);
           }
           .exp-cards-wrap {
             min-height: auto !important;
+            margin-top: 56px !important;
           }
           .exp-cards-stage {
             display: block;
@@ -457,22 +462,31 @@ export default function ExperienceClient() {
           .exp-card {
             position: relative;
             inset: auto;
-            margin-bottom: 30px;
-            padding: 20px 20px 40px;
+            margin-bottom: 24px;
+            padding: 20px 20px 32px;
             height: auto;
+            gap: 24px;
+            transform: none !important;
           }
           .exp-card__media {
-            height: clamp(260px, 55vw, 420px);
+            flex: none;
+            height: clamp(240px, 56vw, 380px);
+            width: 100%;
+          }
+          .exp-card__body {
+            gap: 20px;
           }
           .exp-card__head {
             grid-template-columns: 1fr;
+            gap: 16px;
           }
           .exp-card__title {
-            font-size: 1.5rem;
-            line-height: 1.3;
+            font-size: clamp(1.35rem, 5vw, 1.85rem);
+            line-height: 1.25;
           }
           .exp-card__cols {
             grid-template-columns: 1fr;
+            gap: 18px;
           }
         }
       `}</style>

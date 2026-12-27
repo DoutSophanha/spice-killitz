@@ -22,6 +22,8 @@ export default function HomeJarSlider() {
     current: 2,
     dragging: false,
     startX: 0,
+    lastX: 0,
+    velocity: 0,
     startTarget: 2,
     moved: false,
     idleAngle: 0,
@@ -90,27 +92,57 @@ export default function HomeJarSlider() {
     };
   }, []);
 
-  const onPointerDown = (e: React.PointerEvent) => {
+  const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     stateRef.current.dragging = true;
     stateRef.current.startX = e.clientX;
+    stateRef.current.lastX = e.clientX;
+    stateRef.current.velocity = 0;
     stateRef.current.startTarget = stateRef.current.target;
     stateRef.current.moved = false;
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {
+      // ignore if capture unavailable
+    }
   };
 
-  const onPointerMove = (e: React.PointerEvent) => {
+  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!stateRef.current.dragging) return;
     const dx = e.clientX - stateRef.current.startX;
+    const stepDx = e.clientX - stateRef.current.lastX;
+    stateRef.current.lastX = e.clientX;
+    stateRef.current.velocity = stepDx;
     if (Math.abs(dx) > 6) stateRef.current.moved = true;
-    stateRef.current.target = stateRef.current.startTarget - dx * 0.0032;
+    const dragFactor = vw <= 480 ? 0.0052 : 0.0032;
+    stateRef.current.target = stateRef.current.startTarget - dx * dragFactor;
   };
 
-  const onPointerUp = () => {
+  const onPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (stateRef.current.dragging && Math.abs(stateRef.current.velocity) > 3) {
+      const flick = Math.max(-1.6, Math.min(1.6, -stateRef.current.velocity * 0.028));
+      stateRef.current.target += flick;
+    }
     stateRef.current.dragging = false;
+    try {
+      if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+        e.currentTarget.releasePointerCapture(e.pointerId);
+      }
+    } catch {
+      // ignore
+    }
   };
 
   const count = HOME_JARS.length;
   const isMobile = vw <= 480;
-  const spacing = isMobile ? 250 : Math.max(330, vw * 0.295);
+  const isTablet = vw > 480 && vw <= 1024;
+  const jarW = isMobile ? 168 : isTablet ? 202 : 232.912;
+  const jarH = (jarW * 1013) / 630;
+  const spacing = isMobile
+    ? Math.max(195, vw * 0.54)
+    : isTablet
+      ? Math.max(290, vw * 0.35)
+      : Math.max(350, vw * 0.295);
+  const maxCenterScale = isMobile ? 1.14 : isTablet ? 1.24 : 1.323;
   const circleRotation = -scrollPos * 18 - idleAngle;
 
   return (
@@ -167,9 +199,9 @@ export default function HomeJarSlider() {
 
               const absRel = Math.abs(rel);
               const isHovered = hoveredSlug === jar.slug;
-              const x = vw / 2 - 116.456 + rel * spacing;
-              const yWave = jar.yRest;
-              const baseScale = Math.max(0.495, 1.323 - absRel * 0.27);
+              const x = vw / 2 - jarW / 2 + rel * spacing;
+              const yWave = isMobile ? jar.yRest * 0.55 : jar.yRest;
+              const baseScale = Math.max(0.495, maxCenterScale - absRel * 0.27);
               const scale = isHovered ? baseScale * 1.045 : baseScale;
               const blur = isHovered
                 ? Math.max(0, Math.min(4, (absRel - 0.1) * 1.4) * 0.35)
@@ -177,7 +209,7 @@ export default function HomeJarSlider() {
               const brightness = isHovered
                 ? Math.min(1.12, Math.max(0.85, 1.1 - absRel * 0.1) + 0.04)
                 : Math.max(0.7, 1.1 - absRel * 0.13);
-              const rot = jar.tiltDir * 15.59;
+              const rot = jar.tiltDir * (isMobile ? 11.5 : 15.59);
               const zIndex = isHovered ? 120 : Math.round(100 - absRel * 10);
 
               return (
@@ -196,6 +228,9 @@ export default function HomeJarSlider() {
                     }
                   }}
                   style={{
+                    width: `${jarW}px`,
+                    height: `${jarH}px`,
+                    marginTop: `${-jarH / 2}px`,
                     transform: `translate3d(${x}px, ${yWave}px, 0px) rotate(${rot}deg) scale(${scale})`,
                     filter: `brightness(${brightness.toFixed(3)}) blur(${blur.toFixed(2)}px)`,
                     zIndex,
