@@ -167,7 +167,6 @@ export default function PageTransition() {
                 height={86}
                 className="page-transition__logotipo"
               />
-              <p className="page-transition__tagline">Sicily — Since 1968</p>
             </div>
           )}
         </div>

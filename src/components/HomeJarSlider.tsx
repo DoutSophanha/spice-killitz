@@ -7,11 +7,22 @@ import { PRODUCTS } from "@/data/products";
 const HOME_JARS = PRODUCTS.map((p, i) => ({
   ...p,
   tiltDir: [0, 1, -1, 0, 1, -1, 0, 1, -1, 0][i],
-  yRest: [-19.85, 16.1, -8.99, 21.35, -17.98, 10.86, -14.23, 19.85, -19.85, 16.1][i],
+  yRest: [
+    -19.846,
+    16.108,
+    -8.99,
+    21.341,
+    -17.975,
+    10.863,
+    -14.229,
+    19.851,
+    -19.847,
+    16.106,
+  ][i],
 }));
 
 export default function HomeJarSlider() {
-  const [scrollPos, setScrollPos] = useState(2); // Center on index 2 (Sinfonia Barocca Caponata) matching capture
+  const [scrollPos, setScrollPos] = useState(2); // Center on index 2 (Caponata) matching capture
   const [vw, setVw] = useState(1512);
   const [mounted, setMounted] = useState(false);
   const [hoveredSlug, setHoveredSlug] = useState<string | null>(null);
@@ -21,6 +32,7 @@ export default function HomeJarSlider() {
     target: 2,
     current: 2,
     dragging: false,
+    hovered: false,
     startX: 0,
     lastX: 0,
     velocity: 0,
@@ -63,14 +75,20 @@ export default function HomeJarSlider() {
       lastTime = now;
 
       const s = stateRef.current;
+
+      // Subtle continuous marquee drift (pauses gently while dragging or hovering a jar)
+      if (!prefersReduced && !s.dragging && !s.hovered) {
+        s.target += dt * 0.055;
+      }
+
       const diff = s.target - s.current;
-      if (Math.abs(diff) > 0.0004) {
-        s.current += diff * 0.085;
+      if (Math.abs(diff) > 0.00015) {
+        s.current += diff * 0.075;
         setScrollPos(s.current);
       }
 
       if (!prefersReduced) {
-        s.idleAngle += dt * 4.5;
+        s.idleAngle += dt * (s.hovered ? 1.5 : 4.2);
         setIdleAngle(s.idleAngle);
       }
 
@@ -80,8 +98,9 @@ export default function HomeJarSlider() {
 
     const onWheel = (e: WheelEvent) => {
       e.preventDefault();
-      const delta = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
-      stateRef.current.target += delta * 0.0022;
+      const delta =
+        Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+      stateRef.current.target += delta * 0.002;
     };
 
     const onKeyDown = (e: KeyboardEvent) => {
@@ -112,7 +131,7 @@ export default function HomeJarSlider() {
     try {
       e.currentTarget.setPointerCapture(e.pointerId);
     } catch {
-      // ignore if capture unavailable
+      // ignore
     }
   };
 
@@ -123,13 +142,16 @@ export default function HomeJarSlider() {
     stateRef.current.lastX = e.clientX;
     stateRef.current.velocity = stepDx;
     if (Math.abs(dx) > 6) stateRef.current.moved = true;
-    const dragFactor = vw <= 480 ? 0.0052 : 0.0032;
+    const dragFactor = vw <= 480 ? 0.0052 : 0.003;
     stateRef.current.target = stateRef.current.startTarget - dx * dragFactor;
   };
 
   const onPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
     if (stateRef.current.dragging && Math.abs(stateRef.current.velocity) > 3) {
-      const flick = Math.max(-1.6, Math.min(1.6, -stateRef.current.velocity * 0.028));
+      const flick = Math.max(
+        -1.5,
+        Math.min(1.5, -stateRef.current.velocity * 0.025)
+      );
       stateRef.current.target += flick;
     }
     stateRef.current.dragging = false;
@@ -142,17 +164,28 @@ export default function HomeJarSlider() {
     }
   };
 
+  const handleJarEnter = (slug: string) => {
+    stateRef.current.hovered = true;
+    setHoveredSlug(slug);
+  };
+
+  const handleJarLeave = () => {
+    stateRef.current.hovered = false;
+    setHoveredSlug(null);
+  };
+
   const count = HOME_JARS.length;
   const isMobile = vw <= 480;
   const isTablet = vw > 480 && vw <= 1024;
   const jarW = isMobile ? 168 : isTablet ? 202 : 232.912;
   const jarH = (jarW * 1013) / 630;
-  const spacing = isMobile
-    ? Math.max(195, vw * 0.54)
+  const baseStep = isMobile
+    ? Math.max(195, vw * 0.52)
     : isTablet
-      ? Math.max(290, vw * 0.35)
-      : Math.max(350, vw * 0.295);
-  const maxCenterScale = isMobile ? 1.14 : isTablet ? 1.24 : 1.323;
+      ? Math.max(270, vw * 0.33)
+      : Math.max(330, vw * 0.235);
+  const centerSpread = isMobile ? 28 : isTablet ? 64 : 112;
+  const maxCenterScale = isMobile ? 1.14 : isTablet ? 1.24 : 1.3231;
   const circleRotation = -scrollPos * 18 - idleAngle;
 
   return (
@@ -192,7 +225,7 @@ export default function HomeJarSlider() {
         </div>
       </div>
 
-      {/* Part 10: Interactive Jar Track with full 3D-curved packaging labels */}
+      {/* Part 10: Interactive Jar Marquee Track */}
       <div
         className="jar-slider__wrapper"
         data-jar-slider-wrap=""
@@ -209,15 +242,22 @@ export default function HomeJarSlider() {
 
               const absRel = Math.abs(rel);
               const isHovered = hoveredSlug === jar.slug;
-              const x = vw / 2 - jarW / 2 + rel * spacing;
+
+              // Nonlinear spacing: wider around the scaled center jars, compact on outer wings
+              const spreadPush = Math.tanh(rel * 1.05) * centerSpread;
+              const x = vw / 2 - jarW / 2 + rel * baseStep + spreadPush;
               const yWave = isMobile ? jar.yRest * 0.55 : jar.yRest;
-              const baseScale = Math.max(0.495, maxCenterScale - absRel * 0.27);
-              const blur = isHovered
-                ? 0
-                : Math.min(4, Math.max(0, (absRel - 0.08) * 1.4));
+
+              // Exact depth-of-field bell curve matching live Agrumea measurements
+              const focusCurve = Math.exp(-(absRel * absRel) / 1.55);
+              const baseScale = 0.495 + (maxCenterScale - 0.495) * focusCurve;
+              const baseBlur = Math.min(4, Math.max(0, (1 - focusCurve) * 4.2));
+              const baseBrightness = 0.7 + 0.397 * focusCurve;
+
+              const blur = isHovered ? baseBlur * 0.25 : baseBlur;
               const brightness = isHovered
-                ? 1.08
-                : Math.max(0.7, 1.1 - absRel * 0.13);
+                ? Math.min(1.11, baseBrightness + 0.04)
+                : baseBrightness;
               const rot = jar.tiltDir * (isMobile ? 11.5 : 15.59);
               const zIndex = isHovered ? 120 : Math.round(100 - absRel * 10);
 
@@ -229,10 +269,10 @@ export default function HomeJarSlider() {
                   aria-label={jar.alt}
                   data-jar-slider-item=""
                   draggable={false}
-                  onMouseEnter={() => setHoveredSlug(jar.slug)}
-                  onMouseLeave={() => setHoveredSlug(null)}
-                  onFocus={() => setHoveredSlug(jar.slug)}
-                  onBlur={() => setHoveredSlug(null)}
+                  onMouseEnter={() => handleJarEnter(jar.slug)}
+                  onMouseLeave={handleJarLeave}
+                  onFocus={() => handleJarEnter(jar.slug)}
+                  onBlur={handleJarLeave}
                   onClick={(e) => {
                     if (stateRef.current.moved) {
                       e.preventDefault();
@@ -242,14 +282,13 @@ export default function HomeJarSlider() {
                     width: `${jarW}px`,
                     height: `${jarH}px`,
                     marginTop: `${-jarH / 2}px`,
-                    transform: `translate3d(${x}px, ${yWave}px, 0px) rotate(${rot}deg) scale(${baseScale})`,
+                    transform: `translate3d(${x}px, ${yWave}px, 0px) rotate(${rot}deg) scale(${baseScale.toFixed(4)})`,
                     filter: `brightness(${brightness.toFixed(3)}) blur(${blur.toFixed(2)}px)`,
                     zIndex,
                     opacity: mounted ? 1 : 0,
                   }}
                 >
                   <span className="jar-slider__item-inner">
-                    {/* Base glass jar photograph */}
                     <img
                       className="jar-slider__item-img"
                       src={jar.homeImg}
@@ -258,7 +297,6 @@ export default function HomeJarSlider() {
                       height={523}
                       draggable={false}
                     />
-                    {/* Exact 3D-wrapped cylindrical Agrumea Farm packaging label */}
                     <img
                       className="jar-slider__item-label"
                       src={jar.homeLabelImg}
@@ -268,15 +306,10 @@ export default function HomeJarSlider() {
                       height={523}
                       draggable={false}
                     />
-                    {/* Subtle cylindrical glass sheen for realistic lighting depth */}
                     <span
                       className="jar-slider__item-sheen"
                       aria-hidden="true"
                     />
-                  </span>
-                  <span className="jar-slider__item-badge" aria-hidden="true">
-                    <span className="jar-slider__item-badge-dot" />
-                    <span>{jar.name}</span>
                   </span>
                 </Link>
               );
